@@ -1,0 +1,10 @@
+# 任务一采集时的中间产物：本地 Pydantic 仓库（blobless clone，约 13MB）
+# 不要提交到 GitHub；任务二若需精确 diffstat 可保留本地，或用完整 clone 重跑
+.pydantic_repo/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 运行产物（results/ 由任务二、三、五生成，可提交；data/ 提交）
+*.log
