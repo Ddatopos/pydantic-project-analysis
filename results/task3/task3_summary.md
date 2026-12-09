@@ -1,7 +1,7 @@
 # 任务三：Pydantic Issue 统计分析结果
 
 - 数据来源：`data/issue.csv`
-- 分析时间：2026-12-09 16:13:16
+- 分析时间：2026-12-09 16:53:20
 - Issue 总数：**3757**
 
 ## 1. 状态分布
@@ -128,7 +128,7 @@
 | 类别 | 数量 | 均值 | 中位数 | P90 | 最小 | 最大 |
 |------|------|------|--------|-----|------|------|
 | 已关闭 issue 关闭时长(天) | 3212 | 42.31 | 2.01 | 127.89 | 0.0 | 1112.33 |
-| 未关闭 issue 存活时长(天) | 545 | 731.29 | 797.34 | 1219.33 | 2.33 | 1426.15 |
+| 未关闭 issue 存活时长(天) | 545 | 731.31 | 797.37 | 1219.35 | 2.36 | 1426.18 |
 
 ## 7. 活跃作者 Top 20
 
@@ -155,12 +155,102 @@
 | alexmojaki | 12 | 0.0032 |
 | AlexanderPodorov | 11 | 0.0029 |
 
+## 8. 处理结果原因（state_reason）分布
+
+| 原因 | 数量 | 占比 |
+|------|------|------|
+| completed | 2569 | 0.6838 |
+| not_planned | 521 | 0.1387 |
+| (空) | 516 | 0.1373 |
+| duplicate | 122 | 0.0325 |
+| reopened | 29 | 0.0077 |
+
+## 9. 里程碑（Milestone）分布
+
+| Milestone | 数量 | 占比 |
+|-----------|------|------|
+| (无里程碑) | 3371 | 0.8973 |
+| v2.12 | 76 | 0.0202 |
+| v2.11 | 57 | 0.0152 |
+| Version 2 Issues | 46 | 0.0122 |
+| Union Issues | 33 | 0.0088 |
+| v2.10 | 29 | 0.0077 |
+| Documentation Sprint | 28 | 0.0075 |
+| v2.8.0 | 19 | 0.0051 |
+| v2.7.0 | 18 | 0.0048 |
+| v2.6.0 | 18 | 0.0048 |
+| 2.7 fixes | 17 | 0.0045 |
+| v2.9.0 | 15 | 0.004 |
+| 2.0.X bugfixes | 13 | 0.0035 |
+| v2.5.2 | 5 | 0.0013 |
+| Next release | 3 | 0.0008 |
+| v2.5.0 | 3 | 0.0008 |
+| v2.5.1 | 3 | 0.0008 |
+| v2.6.2 | 2 | 0.0005 |
+| v2.9.0 fixes | 1 | 0.0003 |
+
+## 10. 年度趋势与关闭率演化
+
+| 年份 | 新增 | 关闭 | 当年关闭率 |
+|------|------|------|-----------|
+| 2023 | 1437 | 1163 | 0.8093 |
+| 2024 | 1279 | 1102 | 0.8616 |
+| 2025 | 665 | 631 | 0.9489 |
+| 2026 | 376 | 316 | 0.8404 |
+
+## 11. bug V1 vs bug V2 对比
+
+| 版本 | bug 数量 | 占比 |
+|------|---------|------|
+| bug V1 | 197 | 0.0524 |
+| bug V2 | 1953 | 0.5198 |
+
+## 12. 标题高频词 Top 30
+
+| 关键词 | 出现次数 |
+|--------|---------|
+| error | 260 |
+| schema | 245 |
+| json | 241 |
+| fields | 208 |
+| validation | 197 |
+| support | 176 |
+| union | 161 |
+| mypy | 157 |
+| models | 153 |
+| default | 147 |
+| add | 141 |
+| basemodel | 137 |
+| fails | 132 |
+| types | 125 |
+| generic | 122 |
+| class | 120 |
+| true | 111 |
+| model_dump | 110 |
+| value | 109 |
+| python | 104 |
+| cannot | 102 |
+| doesn | 102 |
+| serialization | 102 |
+| custom | 102 |
+| annotated | 99 |
+| work | 99 |
+| nested | 94 |
+| extra | 92 |
+| alias | 91 |
+| dataclass | 90 |
+
 ## 输出文件清单
 - `results/task3/issue_author_top.csv`
 - `results/task3/issue_close_duration.csv`
 - `results/task3/issue_labels_distribution.csv`
+- `results/task3/issue_milestone_distribution.csv`
 - `results/task3/issue_quality_stats.csv`
 - `results/task3/issue_state_distribution.csv`
+- `results/task3/issue_state_reason_distribution.csv`
+- `results/task3/issue_title_top_words.csv`
 - `results/task3/issue_trend_monthly.csv`
+- `results/task3/issue_trend_yearly.csv`
 - `results/task3/issue_type_distribution.csv`
+- `results/task3/issue_version_bug_compare.csv`
 - `results/task3/task3_summary.md`
