@@ -11,6 +11,11 @@
     5. issue 质量（评论数分布、描述长度、无正文比例）
     6. 处理结果（关闭时长分布、未关闭存活时长）
     7. 活跃作者 Top N
+    8. 处理结果原因（state_reason 分布：completed / not_planned / duplicate / reopened）
+    9. 里程碑（milestone）分布，反映 issue 在各版本的分布
+    10. 年度趋势与关闭率演化
+    11. bug V1 vs bug V2 对比，反映版本演进中的缺陷分布变化
+    12. 标题高频词 Top 30，刻画用户报告问题的主题分布
 
 输入：
     data/issue.csv
@@ -359,7 +364,103 @@ def main():
         os.path.join(OUT_DIR, "issue_author_top.csv"), index=False, encoding="utf-8-sig"
     )
 
-    # ---- 8. 汇总 Markdown ----
+    # ---- 8. 处理结果原因（state_reason）分布 ----
+    reason_col = find_field(df.columns, ["state_reason", "reason"])
+    reason_counter = Counter()
+    if reason_col:
+        for v in df[reason_col]:
+            if v is None or (isinstance(v, float) and math.isnan(v)):
+                reason_counter["(空)"] += 1
+            else:
+                s = str(v).strip()
+                reason_counter[s if s else "(空)"] += 1
+    else:
+        reason_counter["(无字段)"] = total
+    reason_rows = [
+        {"reason": k, "count": v, "ratio": round(v / total, 4)}
+        for k, v in reason_counter.most_common()
+    ]
+    pd.DataFrame(reason_rows).to_csv(
+        os.path.join(OUT_DIR, "issue_state_reason_distribution.csv"), index=False, encoding="utf-8-sig"
+    )
+
+    # ---- 9. 里程碑（milestone）分布 ----
+    milestone_col = find_field(df.columns, ["milestone"])
+    milestone_counter = Counter()
+    if milestone_col:
+        for v in df[milestone_col]:
+            if v is None or (isinstance(v, float) and math.isnan(v)):
+                milestone_counter["(无里程碑)"] += 1
+            else:
+                s = str(v).strip()
+                milestone_counter[s if s else "(无里程碑)"] += 1
+    else:
+        milestone_counter["(无字段)"] = total
+    milestone_rows = [
+        {"milestone": k, "count": v, "ratio": round(v / total, 4)}
+        for k, v in milestone_counter.most_common()
+    ]
+    pd.DataFrame(milestone_rows).to_csv(
+        os.path.join(OUT_DIR, "issue_milestone_distribution.csv"), index=False, encoding="utf-8-sig"
+    )
+
+    # ---- 10. 年度趋势 + 关闭率演化 ----
+    yearly = defaultdict(lambda: {"created": 0, "closed": 0})
+    for t in created_times:
+        if t is not None and not pd.isna(t):
+            yearly[t.strftime("%Y")]["created"] += 1
+    for t in closed_times:
+        if t is not None and not pd.isna(t):
+            yearly[t.strftime("%Y")]["closed"] += 1
+    yearly_rows = []
+    for y in sorted(yearly):
+        c = yearly[y]["created"]
+        cl = yearly[y]["closed"]
+        yearly_rows.append(
+            {"year": y, "created": c, "closed": cl, "close_rate": round(cl / c, 4) if c else 0}
+        )
+    pd.DataFrame(yearly_rows).to_csv(
+        os.path.join(OUT_DIR, "issue_trend_yearly.csv"), index=False, encoding="utf-8-sig"
+    )
+
+    # ---- 11. bug V1 vs V2 对比（基于 labels） ----
+    v1_count = v2_count = 0
+    if labels_col:
+        for v in df[labels_col]:
+            labs = [x.lower() for x in split_labels(v)]
+            if "bug v1" in labs:
+                v1_count += 1
+            if "bug v2" in labs:
+                v2_count += 1
+    version_rows = [
+        {"version": "bug V1", "count": v1_count, "ratio": round(v1_count / total, 4)},
+        {"version": "bug V2", "count": v2_count, "ratio": round(v2_count / total, 4)},
+    ]
+    pd.DataFrame(version_rows).to_csv(
+        os.path.join(OUT_DIR, "issue_version_bug_compare.csv"), index=False, encoding="utf-8-sig"
+    )
+
+    # ---- 12. 标题高频词 Top 30（用户报告问题主题分布） ----
+    STOP = set(
+        "the a an of for to in on is and with that this it from by as be or are not if you your we can i "
+        "issue pydantic model field type data when using use how does dont don't im i'm my me our us was were "
+        "would could should will has have had do does did".split()
+    )
+    word_counter = Counter()
+    if title_col:
+        for v in df[title_col]:
+            if v is None or (isinstance(v, float) and math.isnan(v)):
+                continue
+            for w in re.findall(r"[a-z][a-z0-9_-]{2,}", str(v).lower()):
+                if w in STOP:
+                    continue
+                word_counter[w] += 1
+    word_rows = [{"word": k, "count": v} for k, v in word_counter.most_common(30)]
+    pd.DataFrame(word_rows).to_csv(
+        os.path.join(OUT_DIR, "issue_title_top_words.csv"), index=False, encoding="utf-8-sig"
+    )
+
+    # ---- 13. 汇总 Markdown ----
     summary = []
     summary.append("# 任务三：Pydantic Issue 统计分析结果\n")
     summary.append(f"- 数据来源：`data/issue.csv`")
@@ -415,6 +516,41 @@ def main():
     summary.append("|------|-------------|------|")
     for r in author_rows:
         summary.append(f"| {r['author']} | {r['count']} | {r['ratio']} |")
+    summary.append("")
+
+    summary.append("## 8. 处理结果原因（state_reason）分布\n")
+    summary.append("| 原因 | 数量 | 占比 |")
+    summary.append("|------|------|------|")
+    for r in reason_rows:
+        summary.append(f"| {r['reason']} | {r['count']} | {r['ratio']} |")
+    summary.append("")
+
+    summary.append("## 9. 里程碑（Milestone）分布\n")
+    summary.append("| Milestone | 数量 | 占比 |")
+    summary.append("|-----------|------|------|")
+    for r in milestone_rows[:20]:
+        summary.append(f"| {r['milestone']} | {r['count']} | {r['ratio']} |")
+    summary.append("")
+
+    summary.append("## 10. 年度趋势与关闭率演化\n")
+    summary.append("| 年份 | 新增 | 关闭 | 当年关闭率 |")
+    summary.append("|------|------|------|-----------|")
+    for r in yearly_rows:
+        summary.append(f"| {r['year']} | {r['created']} | {r['closed']} | {r['close_rate']} |")
+    summary.append("")
+
+    summary.append("## 11. bug V1 vs bug V2 对比\n")
+    summary.append("| 版本 | bug 数量 | 占比 |")
+    summary.append("|------|---------|------|")
+    for r in version_rows:
+        summary.append(f"| {r['version']} | {r['count']} | {r['ratio']} |")
+    summary.append("")
+
+    summary.append("## 12. 标题高频词 Top 30（用户报告问题主题）\n")
+    summary.append("| 关键词 | 出现次数 |")
+    summary.append("|--------|---------|")
+    for r in word_rows:
+        summary.append(f"| {r['word']} | {r['count']} |")
     summary.append("")
 
     summary_path = os.path.join(OUT_DIR, "task3_summary.md")
