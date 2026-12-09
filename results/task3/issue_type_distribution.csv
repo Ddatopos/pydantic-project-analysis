@@ -1,0 +1,11 @@
+﻿type,count,ratio
+bug,2219,0.5906
+feature,777,0.2068
+other,325,0.0865
+question,244,0.0649
+docs,115,0.0306
+performance,43,0.0114
+compatibility,18,0.0048
+test,9,0.0024
+refactor,6,0.0016
+security,1,0.0003
