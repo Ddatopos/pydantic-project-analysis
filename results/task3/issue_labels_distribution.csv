@@ -1,0 +1,41 @@
+﻿label,count,ratio
+bug V2,1953,0.5198
+pending,1184,0.3151
+feature request,707,0.1882
+question,272,0.0724
+bug V1,197,0.0524
+documentation,151,0.0402
+v3,87,0.0232
+awaiting author response,81,0.0216
+duplicate,77,0.0205
+change,71,0.0189
+topic-mypy plugin,63,0.0168
+topic-generics,47,0.0125
+meta,41,0.0109
+topic-performance,41,0.0109
+topic-json schema,37,0.0098
+topic-validators-serializers,28,0.0075
+topic-type checking,25,0.0067
+topic-serialization,24,0.0064
+feedback wanted,21,0.0056
+topic-urls,21,0.0056
+deferred,21,0.0056
+topic-types support,20,0.0053
+topic-discriminated unions,19,0.0051
+topic-annotations,17,0.0045
+non-breaking-change,12,0.0032
+topic-unions,12,0.0032
+topic-unset,9,0.0024
+refactor,9,0.0024
+topic-iterable,7,0.0019
+topic-pep747,6,0.0016
+topic-enums,6,0.0016
+topic-namedtuple,5,0.0013
+topic-cached property,5,0.0013
+topic-hypothesis,4,0.0011
+topic-type assignability,4,0.0011
+topic-pep728,3,0.0008
+topic-validation,3,0.0008
+topic-dataclasses,2,0.0005
+tests,2,0.0005
+topic-create-model,1,0.0003
