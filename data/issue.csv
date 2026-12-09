@@ -222994,7 +222994,7 @@ print(TypeAdapter(Payload).validate_python({""a"": ""x"", ""b"": ""y""}))
                python version: 3.14.8
                      platform: Linux-6.8.0-138-generic-x86_64-with-glibc2.35
              related packages: typing_extensions-4.16.0
-```",open,,gbaian10,2026-11-06T18:49:56+00:00,2026-11-08T13:18:47+00:00,,0,,no,,"bug V2,pending"
+```",open,,gbaian10,2026-11-06T18:49:56+00:00,2026-12-09T08:07:35+00:00,,0,,no,,"bug V2,pending"
 14245,`ensure_ascii=True` behaves differently from Python's `json.dumps` for lone Unicode surrogates,"### Initial Checks
 
 - [x] I confirm that I'm using Pydantic V2
@@ -224141,7 +224141,7 @@ pydantic version: 2.14.3
                      platform: macOS-27.0.1-arm64-arm-64bit
              related packages: typing_extensions-4.16.0
                        commit: unknown
-```",open,,Manan1801,2026-11-17T16:29:39+00:00,2026-12-07T12:58:15+00:00,,0,,no,,"bug V2,pending"
+```",open,,Manan1801,2026-11-17T16:29:39+00:00,2026-12-08T15:53:49+00:00,,0,,no,,"bug V2,pending"
 14309,`use_attribute_docstrings` re-parses a stdlib dataclass's whole module per class on every schema build on Python < 3.13,"> This issue was posted by Claude Code using claude-opus-5-5 on behalf of David.
 
 ### Summary
@@ -225071,7 +225071,7 @@ print(G[int].model_json_schema()['$defs'].keys())
              related packages: typing_extensions-4.16.0
 ```
 
-The same output at `c62a22c^`, so this predates #14324. #14324 fills missing arguments from the defaults only for a subscripted alias. I think a bare alias should build its def names the same way, so `N` names `B_int_`. Is that the intended behaviour, or do these keys keep the TypeVar on purpose?",open,,chrikrah,2026-11-27T14:22:08+00:00,2026-12-07T10:00:53+00:00,,0,,no,,
+The same output at `c62a22c^`, so this predates #14324. #14324 fills missing arguments from the defaults only for a subscripted alias. I think a bare alias should build its def names the same way, so `N` names `B_int_`. Is that the intended behaviour, or do these keys keep the TypeVar on purpose?",open,,chrikrah,2026-11-27T14:22:08+00:00,2026-12-08T16:27:34+00:00,,0,,no,,
 14428,make install fails with nodeenv parsing Node prerelease versions,"### Initial Checks
 
 - [x] I confirm that I'm using Pydantic V2
@@ -225194,7 +225194,7 @@ Event(at=event.at.isoformat())  # ValidationError: unexpected extra characters a
                      platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
              related packages: typing_extensions-4.16.0
                        commit: unknown
-```",open,,usmanmateen,2026-11-28T15:55:48+00:00,2026-12-04T07:19:47+00:00,,1,,no,,
+```",open,,usmanmateen,2026-11-28T15:55:48+00:00,2026-12-09T07:16:14+00:00,,2,,no,,
 14463,Schema generation fails for lazy-imported annotations under PYTHON_LAZY_IMPORTS=all (PEP 810),"Under `PYTHON_LAZY_IMPORTS=all` (PEP 810, Python 3.15), pydantic fails to build a schema for a model whose annotation is a name imported lazily from pydantic. The error is `Unable to generate pydantic-core schema for <lazy_import 'pydantic.FileUrl'>`.
 
 **Minimal repro** (single file, `single_pyd.py`):
