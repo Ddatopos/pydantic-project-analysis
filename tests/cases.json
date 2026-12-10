@@ -1,0 +1,18 @@
+[
+  {"id":"B01-zero","domain":"boundary","model":"BoundedInteger","input":{"value":0},"expected":{"value":0}},
+  {"id":"B02-lower-bound","domain":"boundary","model":"BoundedInteger","input":{"value":-1000},"expected":{"value":-1000}},
+  {"id":"B03-upper-bound","domain":"boundary","model":"BoundedInteger","input":{"value":1000},"expected":{"value":1000}},
+  {"id":"B04-below-bound","domain":"boundary","model":"BoundedInteger","input":{"value":-1005},"error":"greater_than_equal","loc":["value"]},
+  {"id":"B05-above-bound","domain":"boundary","model":"BoundedInteger","input":{"value":1005},"error":"less_than_equal","loc":["value"]},
+  {"id":"B06-not-multiple","domain":"boundary","model":"BoundedInteger","input":{"value":1},"error":"multiple_of","loc":["value"]},
+  {"id":"B07-strict-bool","domain":"boundary","model":"IntegerModel","strict":true,"input":{"value":true},"error":"int_type","loc":["value"]},
+  {"id":"B08-lax-string","domain":"boundary","model":"IntegerModel","input":{"value":"42"},"expected":{"value":42}},
+  {"id":"B09-strict-string","domain":"boundary","model":"IntegerModel","strict":true,"input":{"value":"42"},"error":"int_type","loc":["value"]},
+  {"id":"B10-null","domain":"boundary","model":"IntegerModel","input":{"value":null},"error":"int_type","loc":["value"]},
+  {"id":"B11-unicode","domain":"boundary","model":"UnicodeModel","input":{"value":"中文😀é"},"expected":{"value":"中文😀é"}},
+  {"id":"U01-two-branches","domain":"union","model":"Fleet","input":{"vehicles":[{"kind":"car","seats":8},{"kind":"truck","capacity":100000}]},"expected":{"vehicles":[{"kind":"car","seats":8},{"kind":"truck","capacity":100000}]}},
+  {"id":"U02-missing-tag","domain":"union","model":"Fleet","input":{"vehicles":[{"seats":1}]},"error":"union_tag_not_found","loc":["vehicles",0]},
+  {"id":"U03-unknown-tag","domain":"union","model":"Fleet","input":{"vehicles":[{"kind":"bus","seats":1}]},"error":"union_tag_invalid","loc":["vehicles",0]},
+  {"id":"U04-error-index","domain":"union","model":"Fleet","input":{"vehicles":[{"kind":"truck","capacity":1},{"kind":"car"}]},"error":"missing","loc":["vehicles",1,"car","seats"]},
+  {"id":"U05-empty-list","domain":"union","model":"Fleet","input":{"vehicles":[]},"error":"too_short","loc":["vehicles"]}
+]

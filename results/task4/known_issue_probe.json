@@ -1,0 +1,31 @@
+{
+  "issue": 12884,
+  "pydantic": "2.13.4",
+  "source": "https://github.com/pydantic/pydantic/issues/12884",
+  "classification": "existing_report_probe",
+  "new_bug": false,
+  "reproduced": true,
+  "minimized_input": {
+    "X": 0,
+    "x": 1
+  },
+  "validated_field": 0,
+  "model_extra": {
+    "x": 1
+  },
+  "model_dump": {
+    "x": 1
+  },
+  "model_dump_json": "{\"x\":0,\"x\":1}",
+  "json_key_value_pairs": [
+    [
+      "x",
+      0
+    ],
+    [
+      "x",
+      1
+    ]
+  ],
+  "note": "Minimized in the chosen n / n+1 strategy, not a globally minimal input."
+}

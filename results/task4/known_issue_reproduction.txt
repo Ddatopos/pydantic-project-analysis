@@ -1,0 +1,46 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.4, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\dengdan\Desktop\web\Pydantic-analyze\.venv-task4\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'course' -> database=None, deadline=None, print_blob=True, max_examples=200, derandomize=True
+rootdir: C:\Users\dengdan\Desktop\web\Pydantic-analyze
+configfile: pytest.ini
+plugins: hypothesis-6.170.38
+collecting ... collected 1 item
+
+tests/test_known_issue.py::test_alias_extra_does_not_overwrite_validated_value FAILED [100%]
+
+================================== FAILURES ===================================
+_____________ test_alias_extra_does_not_overwrite_validated_value _____________
+
+    @pytest.mark.historical
+>   @pytest.mark.serialization
+                   ^^^
+
+tests\test_known_issue.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = 0
+
+    @pytest.mark.historical
+    @pytest.mark.serialization
+    @pytest.mark.xfail(strict=True, raises=AssertionError,
+                       reason='已有报告 #12884：extra 与字段名冲突可能覆盖 model_dump 输出；修复后应 XPASS 并复核')
+    @given(st.integers(-1000, 1000))
+    def test_alias_extra_does_not_overwrite_validated_value(value):
+        model = AliasExtra.model_validate({'X': value, 'x': value + 1})
+        if model.x != value or model.model_extra != {'x': value + 1}:
+            pytest.fail('校验阶段行为改变，需要重新核查 #12884 探针前提')
+        observed('known_issue_probe')
+>       assert model.model_dump()['x'] == model.x
+E       assert 1 == 0
+E        +  where 0 = AliasExtra(x=0, x=1).x
+E       Failing test case: test_alias_extra_does_not_overwrite_validated_value(
+E           value=0,  # or any other generated value
+E       )
+E       
+E       You can reproduce this test case by temporarily adding @reproduce_failure('6.170.38', b'AEEA') as a decorator on your test function
+
+tests\test_known_issue.py:19: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_known_issue.py::test_alias_extra_does_not_overwrite_validated_value
+============================== 1 failed in 0.75s ==============================

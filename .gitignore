@@ -6,5 +6,11 @@
 __pycache__/
 *.pyc
 
+# 任务四独立环境与本地缓存；正式测试结果保存在 results/task4
+.venv-task4/
+.pytest_cache/
+.hypothesis/
+.coverage*
+
 # 运行产物（results/ 由任务二、三、五生成，可提交；data/ 提交）
 *.log

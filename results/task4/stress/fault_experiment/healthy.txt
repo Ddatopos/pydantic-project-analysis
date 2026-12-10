@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.4, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\dengdan\Desktop\web\Pydantic-analyze\.venv-task4\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'course' -> database=None, deadline=None, print_blob=True, max_examples=200, derandomize=True
+rootdir: C:\Users\dengdan\Desktop\web\Pydantic-analyze
+configfile: pytest.ini
+plugins: hypothesis-6.170.38
+collecting ... collected 6 items
+
+tests/test_mutation_contracts.py::test_upper_bound_contract PASSED       [ 16%]
+tests/test_mutation_contracts.py::test_codepoint_length_contract PASSED  [ 33%]
+tests/test_mutation_contracts.py::test_discriminator_retention_contract PASSED [ 50%]
+tests/test_mutation_contracts.py::test_union_branch_contract PASSED      [ 66%]
+tests/test_mutation_contracts.py::test_default_isolation_contract PASSED [ 83%]
+tests/test_mutation_contracts.py::test_assignment_validation_contract PASSED [100%]
+
+- generated xml file: C:\Users\dengdan\Desktop\web\Pydantic-analyze\results\task4\stress\fault_experiment\healthy.xml -
+============================== 6 passed in 0.54s ==============================

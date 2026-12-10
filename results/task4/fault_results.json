@@ -1,0 +1,183 @@
+{
+  "method": "Manually injected faults in surrogate models; not mutation of Pydantic source.",
+  "profile": "course for all variants in both runs",
+  "faults": 6,
+  "detected": 6,
+  "all_checks_satisfied": true,
+  "variants": [
+    {
+      "variant": "healthy",
+      "control": true,
+      "exit_code": 0,
+      "collected": 6,
+      "failed_contracts": [],
+      "errors": [],
+      "detected": false,
+      "acceptable": true,
+      "expected_detector": null,
+      "command": [
+        "C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\.venv-task4\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_mutation_contracts.py",
+        "-v",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\results\\task4\\fault_experiment\\healthy.xml"
+      ]
+    },
+    {
+      "variant": "equivalent_key_order",
+      "control": true,
+      "exit_code": 0,
+      "collected": 6,
+      "failed_contracts": [],
+      "errors": [],
+      "detected": false,
+      "acceptable": true,
+      "expected_detector": null,
+      "command": [
+        "C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\.venv-task4\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_mutation_contracts.py",
+        "-v",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\results\\task4\\fault_experiment\\equivalent_key_order.xml"
+      ]
+    },
+    {
+      "variant": "missing_upper_bound",
+      "control": false,
+      "exit_code": 1,
+      "collected": 6,
+      "failed_contracts": [
+        "test_upper_bound_contract",
+        "test_assignment_validation_contract"
+      ],
+      "errors": [],
+      "detected": true,
+      "acceptable": true,
+      "expected_detector": "test_upper_bound_contract",
+      "command": [
+        "C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\.venv-task4\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_mutation_contracts.py",
+        "-v",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\results\\task4\\fault_experiment\\missing_upper_bound.xml"
+      ]
+    },
+    {
+      "variant": "byte_length",
+      "control": false,
+      "exit_code": 1,
+      "collected": 6,
+      "failed_contracts": [
+        "test_codepoint_length_contract"
+      ],
+      "errors": [],
+      "detected": true,
+      "acceptable": true,
+      "expected_detector": "test_codepoint_length_contract",
+      "command": [
+        "C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\.venv-task4\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_mutation_contracts.py",
+        "-v",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\results\\task4\\fault_experiment\\byte_length.xml"
+      ]
+    },
+    {
+      "variant": "missing_discriminator",
+      "control": false,
+      "exit_code": 1,
+      "collected": 6,
+      "failed_contracts": [
+        "test_discriminator_retention_contract",
+        "test_union_branch_contract"
+      ],
+      "errors": [],
+      "detected": true,
+      "acceptable": true,
+      "expected_detector": "test_discriminator_retention_contract",
+      "command": [
+        "C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\.venv-task4\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_mutation_contracts.py",
+        "-v",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\results\\task4\\fault_experiment\\missing_discriminator.xml"
+      ]
+    },
+    {
+      "variant": "wrong_union_branch",
+      "control": false,
+      "exit_code": 1,
+      "collected": 6,
+      "failed_contracts": [
+        "test_union_branch_contract"
+      ],
+      "errors": [],
+      "detected": true,
+      "acceptable": true,
+      "expected_detector": "test_union_branch_contract",
+      "command": [
+        "C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\.venv-task4\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_mutation_contracts.py",
+        "-v",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\results\\task4\\fault_experiment\\wrong_union_branch.xml"
+      ]
+    },
+    {
+      "variant": "shared_default",
+      "control": false,
+      "exit_code": 1,
+      "collected": 6,
+      "failed_contracts": [
+        "test_default_isolation_contract"
+      ],
+      "errors": [],
+      "detected": true,
+      "acceptable": true,
+      "expected_detector": "test_default_isolation_contract",
+      "command": [
+        "C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\.venv-task4\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_mutation_contracts.py",
+        "-v",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\results\\task4\\fault_experiment\\shared_default.xml"
+      ]
+    },
+    {
+      "variant": "assignment_disabled",
+      "control": false,
+      "exit_code": 1,
+      "collected": 6,
+      "failed_contracts": [
+        "test_assignment_validation_contract"
+      ],
+      "errors": [],
+      "detected": true,
+      "acceptable": true,
+      "expected_detector": "test_assignment_validation_contract",
+      "command": [
+        "C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\.venv-task4\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_mutation_contracts.py",
+        "-v",
+        "--tb=short",
+        "--junitxml=C:\\Users\\dengdan\\Desktop\\web\\Pydantic-analyze\\results\\task4\\fault_experiment\\assignment_disabled.xml"
+      ]
+    }
+  ]
+}

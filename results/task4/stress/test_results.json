@@ -1,0 +1,1481 @@
+{
+  "exit_code": 0,
+  "collected": 95,
+  "profile": "stress",
+  "max_examples_per_property": 2000,
+  "stateful_settings": {
+    "max_sequences_per_machine": 200,
+    "max_steps_per_sequence": 50
+  },
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "packages": {
+    "pydantic": "2.13.4",
+    "pydantic-core": "2.46.4",
+    "hypothesis": "6.170.38",
+    "pytest": "8.4.2",
+    "coverage": "7.18.0"
+  },
+  "outcomes": {
+    "passed": 94,
+    "failed": 0,
+    "skipped": 0,
+    "xfailed": 1,
+    "xpassed": 0
+  },
+  "observations": {
+    "accepted": 72508,
+    "expected_rejection": 55610,
+    "historical_contract": 14009,
+    "interaction_strict_precedence": 36000,
+    "interaction_alias_extra": 6000,
+    "interaction_directional_alias": 2000,
+    "interaction_exclusion": 16000,
+    "interaction_union_order": 2000,
+    "interaction_validator_order": 402,
+    "interaction_default_factory": 402,
+    "known_issue_probe": 106,
+    "fault_control_contract": 6016,
+    "documented_difference": 2000,
+    "assignment_sequences": 201,
+    "state_assignment_invariant": 9807,
+    "state_deep_copy": 1687,
+    "state_reject_assignment": 2268,
+    "state_json_roundtrip": 1498,
+    "state_assign_valid": 2779,
+    "state_append_tag": 1374,
+    "nested_sequences": 201,
+    "state_nested_invariant": 9684,
+    "state_revalidate": 2845,
+    "state_nested_append": 1397,
+    "state_inplace_bypass": 1493,
+    "state_copy_semantics": 1281,
+    "state_replace_list": 2467
+  },
+  "counting_note": "Observations count completed checks, not unique inputs; multiple checks may share one input. Failures/shrinking can execute additional inputs.",
+  "tests": [
+    {
+      "nodeid": "tests/test_boundaries.py::test_strict_integer_identity",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.708377999952063,
+      "details": "",
+      "markers": [
+        "boundary",
+        "hypothesis"
+      ],
+      "observations": {
+        "accepted": 2002
+      }
+    },
+    {
+      "nodeid": "tests/test_boundaries.py::test_lax_decimal_string_and_strict_rejection",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.3357351999729872,
+      "details": "",
+      "markers": [
+        "boundary",
+        "hypothesis"
+      ],
+      "observations": {
+        "accepted": 2000,
+        "expected_rejection": 4000
+      }
+    },
+    {
+      "nodeid": "tests/test_boundaries.py::test_strict_integer_rejects_other_types",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 2.1187607999891043,
+      "details": "",
+      "markers": [
+        "boundary",
+        "hypothesis"
+      ],
+      "observations": {
+        "expected_rejection": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_boundaries.py::test_integer_constraints_independent_oracle",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 2.1050511999055743,
+      "details": "",
+      "markers": [
+        "boundary",
+        "hypothesis"
+      ],
+      "observations": {
+        "expected_rejection": 1641,
+        "accepted": 364
+      }
+    },
+    {
+      "nodeid": "tests/test_boundaries.py::test_unicode_length_counts_codepoints",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 2.081399700138718,
+      "details": "",
+      "markers": [
+        "boundary",
+        "historical",
+        "hypothesis"
+      ],
+      "observations": {
+        "accepted": 1992,
+        "expected_rejection": 13
+      }
+    },
+    {
+      "nodeid": "tests/test_boundaries.py::test_finite_float_identity",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.4089202000759542,
+      "details": "",
+      "markers": [
+        "boundary",
+        "hypothesis"
+      ],
+      "observations": {
+        "accepted": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_boundaries.py::test_nonfinite_rejected[nan]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0007327999919652939,
+      "details": "",
+      "markers": [
+        "boundary",
+        "parametrize"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_boundaries.py::test_nonfinite_rejected[positive_inf]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002459001261740923,
+      "details": "",
+      "markers": [
+        "boundary",
+        "parametrize"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_boundaries.py::test_nonfinite_rejected[negative_inf]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002234000712633133,
+      "details": "",
+      "markers": [
+        "boundary",
+        "parametrize"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_boundaries.py::test_nested_unicode_error_formatting",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 4.300984299974516,
+      "details": "",
+      "markers": [
+        "boundary",
+        "historical",
+        "hypothesis"
+      ],
+      "observations": {
+        "expected_rejection": 2001
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[B01-zero]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0006436000112444162,
+      "details": "",
+      "markers": [
+        "boundary",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[B02-lower-bound]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.000826000003144145,
+      "details": "",
+      "markers": [
+        "boundary",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[B03-upper-bound]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.00044419988989830017,
+      "details": "",
+      "markers": [
+        "boundary",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[B04-below-bound]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.00024199998006224632,
+      "details": "",
+      "markers": [
+        "boundary",
+        "parametrize"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[B05-above-bound]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0006488999351859093,
+      "details": "",
+      "markers": [
+        "boundary",
+        "parametrize"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[B06-not-multiple]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004781000316143036,
+      "details": "",
+      "markers": [
+        "boundary",
+        "parametrize"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[B07-strict-bool]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.000503400107845664,
+      "details": "",
+      "markers": [
+        "boundary",
+        "parametrize"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[B08-lax-string]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004001001361757517,
+      "details": "",
+      "markers": [
+        "boundary",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[B09-strict-string]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0002836999483406544,
+      "details": "",
+      "markers": [
+        "boundary",
+        "parametrize"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[B10-null]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0005318000912666321,
+      "details": "",
+      "markers": [
+        "boundary",
+        "parametrize"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[B11-unicode]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.00045659998431801796,
+      "details": "",
+      "markers": [
+        "boundary",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[U01-two-branches]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0005135999526828527,
+      "details": "",
+      "markers": [
+        "parametrize",
+        "union"
+      ],
+      "observations": {
+        "accepted": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[U02-missing-tag]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0007924998644739389,
+      "details": "",
+      "markers": [
+        "parametrize",
+        "union"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[U03-unknown-tag]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0007038000039756298,
+      "details": "",
+      "markers": [
+        "parametrize",
+        "union"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[U04-error-index]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0007879000622779131,
+      "details": "",
+      "markers": [
+        "parametrize",
+        "union"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_examples.py::test_fixed_case[U05-empty-list]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0006305000279098749,
+      "details": "",
+      "markers": [
+        "parametrize",
+        "union"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_historical_regressions.py::test_issue_5790_recursive_before_validator",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 9.603813600027934,
+      "details": "",
+      "markers": [
+        "historical",
+        "hypothesis"
+      ],
+      "observations": {
+        "historical_contract": 2001
+      }
+    },
+    {
+      "nodeid": "tests/test_historical_regressions.py::test_issue_5825_computed_field_alias",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.3675654998514801,
+      "details": "",
+      "markers": [
+        "historical",
+        "hypothesis"
+      ],
+      "observations": {
+        "historical_contract": 2001
+      }
+    },
+    {
+      "nodeid": "tests/test_historical_regressions.py::test_issue_7158_json_computed_roundtrip",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 4.630725499941036,
+      "details": "",
+      "markers": [
+        "historical",
+        "hypothesis"
+      ],
+      "observations": {
+        "historical_contract": 2001
+      }
+    },
+    {
+      "nodeid": "tests/test_historical_regressions.py::test_issue_7468_after_validator_strict_date",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.80528760002926,
+      "details": "",
+      "markers": [
+        "historical",
+        "hypothesis"
+      ],
+      "observations": {
+        "expected_rejection": 2001,
+        "historical_contract": 2001
+      }
+    },
+    {
+      "nodeid": "tests/test_historical_regressions.py::test_issue_9216_construct_alias_choices",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.7599851998966187,
+      "details": "",
+      "markers": [
+        "historical",
+        "hypothesis"
+      ],
+      "observations": {
+        "historical_contract": 2001
+      }
+    },
+    {
+      "nodeid": "tests/test_historical_regressions.py::test_issue_9239_construct_alias_path",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.779876499902457,
+      "details": "",
+      "markers": [
+        "historical",
+        "hypothesis"
+      ],
+      "observations": {
+        "historical_contract": 2001
+      }
+    },
+    {
+      "nodeid": "tests/test_historical_regressions.py::test_issue_11681_strict_mapping_key_constraint",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.7128314999863505,
+      "details": "",
+      "markers": [
+        "historical",
+        "hypothesis"
+      ],
+      "observations": {
+        "expected_rejection": 4,
+        "historical_contract": 2003,
+        "accepted": 4002
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[None-False-None]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.8352938001044095,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 4000,
+        "interaction_strict_precedence": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[None-False-False]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.687245500041172,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 4000,
+        "interaction_strict_precedence": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[None-False-True]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.8320700998883694,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 1318,
+        "interaction_strict_precedence": 2000,
+        "expected_rejection": 2682
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[None-True-None]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.8932395000010729,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 1322,
+        "interaction_strict_precedence": 2000,
+        "expected_rejection": 2678
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[None-True-False]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.6601740999612957,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 4000,
+        "interaction_strict_precedence": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[None-True-True]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.8865509999450296,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 1354,
+        "interaction_strict_precedence": 2000,
+        "expected_rejection": 2646
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[False-False-None]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.7504461000207812,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 4000,
+        "interaction_strict_precedence": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[False-False-False]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.9060309000778943,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 4000,
+        "interaction_strict_precedence": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[False-False-True]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.6539347001817077,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 4000,
+        "interaction_strict_precedence": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[False-True-None]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.6616158001124859,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 4000,
+        "interaction_strict_precedence": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[False-True-False]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.633985900087282,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 4000,
+        "interaction_strict_precedence": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[False-True-True]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.7847756000701338,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 4000,
+        "interaction_strict_precedence": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[True-False-None]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.8266233999747783,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 1336,
+        "interaction_strict_precedence": 2000,
+        "expected_rejection": 2664
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[True-False-False]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.8477655998431146,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 1406,
+        "interaction_strict_precedence": 2000,
+        "expected_rejection": 2594
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[True-False-True]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.4784415001049638,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 1386,
+        "interaction_strict_precedence": 2000,
+        "expected_rejection": 2614
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[True-True-None]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.0518960000481457,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 1270,
+        "interaction_strict_precedence": 2000,
+        "expected_rejection": 2730
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[True-True-False]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.0455387998372316,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 1386,
+        "interaction_strict_precedence": 2000,
+        "expected_rejection": 2614
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_strict_precedence[True-True-True]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.0425138000864536,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 1364,
+        "interaction_strict_precedence": 2000,
+        "expected_rejection": 2636
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_alias_collision_extra_policy[allow]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.9875073998700827,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 2000,
+        "interaction_alias_extra": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_alias_collision_extra_policy[ignore]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.9904336000327021,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "accepted": 2000,
+        "interaction_alias_extra": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_alias_collision_extra_policy[forbid]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.0523094001691788,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "expected_rejection": 2000,
+        "interaction_alias_extra": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_directional_alias_roundtrip",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.093202100135386,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction"
+      ],
+      "observations": {
+        "interaction_directional_alias": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_explicit_none_unset_and_exclusion[False-False-False]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 4.514715400058776,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "interaction_exclusion": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_explicit_none_unset_and_exclusion[False-False-True]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 4.4832202000543475,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "interaction_exclusion": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_explicit_none_unset_and_exclusion[False-True-False]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 4.235635400051251,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "interaction_exclusion": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_explicit_none_unset_and_exclusion[False-True-True]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 3.7948848998639733,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "interaction_exclusion": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_explicit_none_unset_and_exclusion[True-False-False]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 4.743252000072971,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "interaction_exclusion": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_explicit_none_unset_and_exclusion[True-False-True]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 4.510041299974546,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "interaction_exclusion": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_explicit_none_unset_and_exclusion[True-True-False]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 4.661635800031945,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "interaction_exclusion": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_explicit_none_unset_and_exclusion[True-True-True]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 4.882379899965599,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "interaction_exclusion": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_tagged_union_order_does_not_change_branch",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 5.7736323000863194,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction"
+      ],
+      "observations": {
+        "interaction_union_order": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_nested_validator_order_and_short_circuit[python]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.18835900002159178,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "interaction_validator_order": 201,
+        "expected_rejection": 100
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_nested_validator_order_and_short_circuit[json]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.15813950006850064,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "interaction_validator_order": 201,
+        "expected_rejection": 100
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_default_factory_validation_policy[False]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.40950779989361763,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "interaction_default_factory": 201
+      }
+    },
+    {
+      "nodeid": "tests/test_interactions.py::test_default_factory_validation_policy[True]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.41304920008406043,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "interaction",
+        "parametrize"
+      ],
+      "observations": {
+        "interaction_default_factory": 201
+      }
+    },
+    {
+      "nodeid": "tests/test_known_issue.py::test_alias_extra_does_not_overwrite_validated_value",
+      "phase": "call",
+      "outcome": "xfailed",
+      "duration_seconds": 0.6343776001594961,
+      "details": "",
+      "markers": [
+        "historical",
+        "hypothesis",
+        "serialization",
+        "xfail"
+      ],
+      "observations": {
+        "known_issue_probe": 106
+      }
+    },
+    {
+      "nodeid": "tests/test_mutation_contracts.py::test_upper_bound_contract",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.9695898001082242,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "mutation"
+      ],
+      "observations": {
+        "expected_rejection": 992,
+        "fault_control_contract": 992
+      }
+    },
+    {
+      "nodeid": "tests/test_mutation_contracts.py::test_codepoint_length_contract",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.01823140005581081,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "mutation"
+      ],
+      "observations": {
+        "fault_control_contract": 24
+      }
+    },
+    {
+      "nodeid": "tests/test_mutation_contracts.py::test_discriminator_retention_contract",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.014722199877724051,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "mutation"
+      ],
+      "observations": {
+        "fault_control_contract": 8
+      }
+    },
+    {
+      "nodeid": "tests/test_mutation_contracts.py::test_union_branch_contract",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.2339407000690699,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "mutation"
+      ],
+      "observations": {
+        "fault_control_contract": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_mutation_contracts.py::test_default_isolation_contract",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.1619302998296916,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "mutation"
+      ],
+      "observations": {
+        "fault_control_contract": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_mutation_contracts.py::test_assignment_validation_contract",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.0757257998920977,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "mutation"
+      ],
+      "observations": {
+        "expected_rejection": 992,
+        "fault_control_contract": 992
+      }
+    },
+    {
+      "nodeid": "tests/test_serialization.py::test_json_roundtrip_preserves_values_and_types",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 7.848313299939036,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "serialization"
+      ],
+      "observations": {
+        "accepted": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_serialization.py::test_alias_and_field_name_equivalent",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 8.41529139992781,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "serialization"
+      ],
+      "observations": {
+        "accepted": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_serialization.py::test_tag_preserved_by_default_dump",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 7.350588799919933,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "serialization"
+      ],
+      "observations": {
+        "accepted": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_serialization.py::test_exclude_defaults_can_remove_discriminator",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 7.861538300057873,
+      "details": "",
+      "markers": [
+        "historical",
+        "hypothesis",
+        "serialization"
+      ],
+      "observations": {
+        "expected_rejection": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_serialization.py::test_strict_date_entrypoints_have_documented_difference",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 3.7493912999052554,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "serialization"
+      ],
+      "observations": {
+        "documented_difference": 2000,
+        "expected_rejection": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_serialization.py::test_malformed_json_or_top_level_type[]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.00042910012416541576,
+      "details": "",
+      "markers": [
+        "parametrize",
+        "serialization"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_serialization.py::test_malformed_json_or_top_level_type[{]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0004021001514047384,
+      "details": "",
+      "markers": [
+        "parametrize",
+        "serialization"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_serialization.py::test_malformed_json_or_top_level_type[{\"vehicles\":]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.00041610002517700195,
+      "details": "",
+      "markers": [
+        "parametrize",
+        "serialization"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_serialization.py::test_malformed_json_or_top_level_type[null]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003708999138325453,
+      "details": "",
+      "markers": [
+        "parametrize",
+        "serialization"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_serialization.py::test_malformed_json_or_top_level_type[[]]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.00038279988802969456,
+      "details": "",
+      "markers": [
+        "parametrize",
+        "serialization"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_stateful.py::TestAssignmentMachine::runTest",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 6.183613799978048,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "stateful"
+      ],
+      "observations": {
+        "assignment_sequences": 201,
+        "state_assignment_invariant": 9807,
+        "state_deep_copy": 1687,
+        "expected_rejection": 2268,
+        "state_reject_assignment": 2268,
+        "state_json_roundtrip": 1498,
+        "state_assign_valid": 2779,
+        "state_append_tag": 1374
+      }
+    },
+    {
+      "nodeid": "tests/test_stateful.py::TestNestedLifecycleMachine::runTest",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 7.196089299861342,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "stateful"
+      ],
+      "observations": {
+        "nested_sequences": 201,
+        "state_nested_invariant": 9684,
+        "state_revalidate": 2845,
+        "state_nested_append": 1397,
+        "state_inplace_bypass": 1493,
+        "state_copy_semantics": 1281,
+        "expected_rejection": 1612,
+        "state_replace_list": 2467
+      }
+    },
+    {
+      "nodeid": "tests/test_unions.py::test_discriminator_selects_exact_branch",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 7.927586199948564,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "union"
+      ],
+      "observations": {
+        "accepted": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_unions.py::test_error_points_to_only_selected_branch",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 7.769682799931616,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "union"
+      ],
+      "observations": {
+        "expected_rejection": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_unions.py::test_unknown_discriminator",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 3.1099598000291735,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "union"
+      ],
+      "observations": {
+        "expected_rejection": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_unions.py::test_missing_discriminator",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.016193300019949675,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "union"
+      ],
+      "observations": {
+        "expected_rejection": 8
+      }
+    },
+    {
+      "nodeid": "tests/test_unions.py::test_selected_branch_constraints",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 1.9411739001516253,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "union"
+      ],
+      "observations": {
+        "expected_rejection": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_unions.py::test_nested_extra_forbidden",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 4.993930500000715,
+      "details": "",
+      "markers": [
+        "hypothesis",
+        "union"
+      ],
+      "observations": {
+        "expected_rejection": 2000
+      }
+    },
+    {
+      "nodeid": "tests/test_unions.py::test_fleet_length_boundaries[0]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003463001921772957,
+      "details": "",
+      "markers": [
+        "parametrize",
+        "union"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    },
+    {
+      "nodeid": "tests/test_unions.py::test_fleet_length_boundaries[9]",
+      "phase": "call",
+      "outcome": "passed",
+      "duration_seconds": 0.0003334998618811369,
+      "details": "",
+      "markers": [
+        "parametrize",
+        "union"
+      ],
+      "observations": {
+        "expected_rejection": 1
+      }
+    }
+  ]
+}

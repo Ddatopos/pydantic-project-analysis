@@ -1,0 +1,14 @@
+[
+  {"issue":5790,"test":"test_issue_5790_recursive_before_validator","file":"test_historical_regressions.py","relationship":"原结构扩展：递归 properties 与 x- 扩展收集；复制输入代替原示例原地修改；可空默认值类型明确为 None","reported_version":"2.0a4","classification":"regression_contract"},
+  {"issue":5825,"test":"test_issue_5825_computed_field_alias","file":"test_historical_regressions.py","relationship":"保留原字段名、映射器与 computed_field；原始 value=1 为显式样例","reported_version":"2.0a4","classification":"regression_contract"},
+  {"issue":6448,"test":"test_nested_unicode_error_formatting","file":"test_boundaries.py","relationship":"保留 IncorrectInner1 和原始字符串；外层字段 x 改为 value；检查异常格式化","reported_version":"2.0.1","classification":"regression_contract"},
+  {"issue":6542,"test":"test_unicode_length_counts_codepoints","file":"test_boundaries.py","relationship":"保留 max_length=32 和俄文字母25次；字段重命名并去掉可选默认值，扩展到32/33码点","reported_version":"2.0.2","classification":"regression_contract"},
+  {"issue":7158,"test":"test_issue_7158_json_computed_roundtrip","file":"test_historical_regressions.py","relationship":"保留 Json[list[int]]、first 计算字段、extra=forbid、round_trip=True；原始列表[1,2]为显式样例","reported_version":"2.1.1","classification":"regression_contract"},
+  {"issue":7468,"test":"test_issue_7468_after_validator_strict_date","file":"test_historical_regressions.py","relationship":"保留字段名 date、strict=True、after validator；原始2000-01-01为显式样例","reported_version":"2.3.0","classification":"regression_contract"},
+  {"issue":9216,"test":"test_issue_9216_construct_alias_choices","file":"test_historical_regressions.py","relationship":"保留 foo/bar、AliasChoices、缺失必填字段 model_construct；dict()换为等价非弃用 model_dump","reported_version":"2.7.0","classification":"regression_contract"},
+  {"issue":9239,"test":"test_issue_9239_construct_alias_path","file":"test_historical_regressions.py","relationship":"保留 AliasPath(data,value)、model_construct(value=value) 和原始value字符串，追加路径输入","reported_version":"2.7.0","classification":"regression_contract"},
+  {"issue":9498,"test":"test_error_points_to_only_selected_branch","file":"test_unions.py","relationship":"报告启发的正确配置：discriminator放在列表元素Union上；不是逐字复现原始错误配置","reported_version":"2.6.4","classification":"inspired_contract"},
+  {"issue":11681,"test":"test_issue_11681_strict_mapping_key_constraint","file":"test_historical_regressions.py","relationship":"保留 strict=True、Mapping与带max_length=50的键；原始a*60为显式样例；扩展JSON入口","reported_version":"2.11.1","classification":"regression_contract"},
+  {"issue":11802,"test":"test_exclude_defaults_can_remove_discriminator","file":"test_serialization.py","relationship":"等价车辆模型替代宠物模型；核查有损排除默认判别字段后的拒绝，采集状态not_planned","reported_version":"2.11.3","classification":"configuration_behavior"},
+  {"issue":12884,"test":"test_alias_extra_does_not_overwrite_validated_value","file":"test_known_issue.py","relationship":"保留原最小模型与X/x冲突；n,n+1扩展并缩减为0,1；严格xfail单列","reported_version":"2.12.5","classification":"existing_report_probe"}
+]

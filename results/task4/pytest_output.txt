@@ -1,0 +1,745 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.4, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\dengdan\Desktop\web\Pydantic-analyze\.venv-task4\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'course' -> database=None, deadline=None, print_blob=True, max_examples=200, derandomize=True
+rootdir: C:\Users\dengdan\Desktop\web\Pydantic-analyze
+configfile: pytest.ini
+plugins: hypothesis-6.170.38
+collecting ... collected 95 items
+
+tests/test_boundaries.py::test_strict_integer_identity PASSED            [  1%]
+tests/test_boundaries.py::test_lax_decimal_string_and_strict_rejection PASSED [  2%]
+tests/test_boundaries.py::test_strict_integer_rejects_other_types PASSED [  3%]
+tests/test_boundaries.py::test_integer_constraints_independent_oracle PASSED [  4%]
+tests/test_boundaries.py::test_unicode_length_counts_codepoints PASSED   [  5%]
+tests/test_boundaries.py::test_finite_float_identity PASSED              [  6%]
+tests/test_boundaries.py::test_nonfinite_rejected[nan] PASSED            [  7%]
+tests/test_boundaries.py::test_nonfinite_rejected[positive_inf] PASSED   [  8%]
+tests/test_boundaries.py::test_nonfinite_rejected[negative_inf] PASSED   [  9%]
+tests/test_boundaries.py::test_nested_unicode_error_formatting PASSED    [ 10%]
+tests/test_examples.py::test_fixed_case[B01-zero] PASSED                 [ 11%]
+tests/test_examples.py::test_fixed_case[B02-lower-bound] PASSED          [ 12%]
+tests/test_examples.py::test_fixed_case[B03-upper-bound] PASSED          [ 13%]
+tests/test_examples.py::test_fixed_case[B04-below-bound] PASSED          [ 14%]
+tests/test_examples.py::test_fixed_case[B05-above-bound] PASSED          [ 15%]
+tests/test_examples.py::test_fixed_case[B06-not-multiple] PASSED         [ 16%]
+tests/test_examples.py::test_fixed_case[B07-strict-bool] PASSED          [ 17%]
+tests/test_examples.py::test_fixed_case[B08-lax-string] PASSED           [ 18%]
+tests/test_examples.py::test_fixed_case[B09-strict-string] PASSED        [ 20%]
+tests/test_examples.py::test_fixed_case[B10-null] PASSED                 [ 21%]
+tests/test_examples.py::test_fixed_case[B11-unicode] PASSED              [ 22%]
+tests/test_examples.py::test_fixed_case[U01-two-branches] PASSED         [ 23%]
+tests/test_examples.py::test_fixed_case[U02-missing-tag] PASSED          [ 24%]
+tests/test_examples.py::test_fixed_case[U03-unknown-tag] PASSED          [ 25%]
+tests/test_examples.py::test_fixed_case[U04-error-index] PASSED          [ 26%]
+tests/test_examples.py::test_fixed_case[U05-empty-list] PASSED           [ 27%]
+tests/test_historical_regressions.py::test_issue_5790_recursive_before_validator PASSED [ 28%]
+tests/test_historical_regressions.py::test_issue_5825_computed_field_alias PASSED [ 29%]
+tests/test_historical_regressions.py::test_issue_7158_json_computed_roundtrip PASSED [ 30%]
+tests/test_historical_regressions.py::test_issue_7468_after_validator_strict_date PASSED [ 31%]
+tests/test_historical_regressions.py::test_issue_9216_construct_alias_choices PASSED [ 32%]
+tests/test_historical_regressions.py::test_issue_9239_construct_alias_path PASSED [ 33%]
+tests/test_historical_regressions.py::test_issue_11681_strict_mapping_key_constraint PASSED [ 34%]
+tests/test_interactions.py::test_strict_precedence[None-False-None] PASSED [ 35%]
+tests/test_interactions.py::test_strict_precedence[None-False-False] PASSED [ 36%]
+tests/test_interactions.py::test_strict_precedence[None-False-True] PASSED [ 37%]
+tests/test_interactions.py::test_strict_precedence[None-True-None] PASSED [ 38%]
+tests/test_interactions.py::test_strict_precedence[None-True-False] PASSED [ 40%]
+tests/test_interactions.py::test_strict_precedence[None-True-True] PASSED [ 41%]
+tests/test_interactions.py::test_strict_precedence[False-False-None] PASSED [ 42%]
+tests/test_interactions.py::test_strict_precedence[False-False-False] PASSED [ 43%]
+tests/test_interactions.py::test_strict_precedence[False-False-True] PASSED [ 44%]
+tests/test_interactions.py::test_strict_precedence[False-True-None] PASSED [ 45%]
+tests/test_interactions.py::test_strict_precedence[False-True-False] PASSED [ 46%]
+tests/test_interactions.py::test_strict_precedence[False-True-True] PASSED [ 47%]
+tests/test_interactions.py::test_strict_precedence[True-False-None] PASSED [ 48%]
+tests/test_interactions.py::test_strict_precedence[True-False-False] PASSED [ 49%]
+tests/test_interactions.py::test_strict_precedence[True-False-True] PASSED [ 50%]
+tests/test_interactions.py::test_strict_precedence[True-True-None] PASSED [ 51%]
+tests/test_interactions.py::test_strict_precedence[True-True-False] PASSED [ 52%]
+tests/test_interactions.py::test_strict_precedence[True-True-True] PASSED [ 53%]
+tests/test_interactions.py::test_alias_collision_extra_policy[allow] PASSED [ 54%]
+tests/test_interactions.py::test_alias_collision_extra_policy[ignore] PASSED [ 55%]
+tests/test_interactions.py::test_alias_collision_extra_policy[forbid] PASSED [ 56%]
+tests/test_interactions.py::test_directional_alias_roundtrip PASSED      [ 57%]
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[False-False-False] PASSED [ 58%]
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[False-False-True] PASSED [ 60%]
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[False-True-False] PASSED [ 61%]
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[False-True-True] PASSED [ 62%]
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[True-False-False] PASSED [ 63%]
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[True-False-True] PASSED [ 64%]
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[True-True-False] PASSED [ 65%]
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[True-True-True] PASSED [ 66%]
+tests/test_interactions.py::test_tagged_union_order_does_not_change_branch PASSED [ 67%]
+tests/test_interactions.py::test_nested_validator_order_and_short_circuit[python] PASSED [ 68%]
+tests/test_interactions.py::test_nested_validator_order_and_short_circuit[json] PASSED [ 69%]
+tests/test_interactions.py::test_default_factory_validation_policy[False] PASSED [ 70%]
+tests/test_interactions.py::test_default_factory_validation_policy[True] PASSED [ 71%]
+tests/test_known_issue.py::test_alias_extra_does_not_overwrite_validated_value XFAIL [ 72%]
+tests/test_mutation_contracts.py::test_upper_bound_contract PASSED       [ 73%]
+tests/test_mutation_contracts.py::test_codepoint_length_contract PASSED  [ 74%]
+tests/test_mutation_contracts.py::test_discriminator_retention_contract PASSED [ 75%]
+tests/test_mutation_contracts.py::test_union_branch_contract PASSED      [ 76%]
+tests/test_mutation_contracts.py::test_default_isolation_contract PASSED [ 77%]
+tests/test_mutation_contracts.py::test_assignment_validation_contract PASSED [ 78%]
+tests/test_serialization.py::test_json_roundtrip_preserves_values_and_types PASSED [ 80%]
+tests/test_serialization.py::test_alias_and_field_name_equivalent PASSED [ 81%]
+tests/test_serialization.py::test_tag_preserved_by_default_dump PASSED   [ 82%]
+tests/test_serialization.py::test_exclude_defaults_can_remove_discriminator PASSED [ 83%]
+tests/test_serialization.py::test_strict_date_entrypoints_have_documented_difference PASSED [ 84%]
+tests/test_serialization.py::test_malformed_json_or_top_level_type[] PASSED [ 85%]
+tests/test_serialization.py::test_malformed_json_or_top_level_type[{] PASSED [ 86%]
+tests/test_serialization.py::test_malformed_json_or_top_level_type[{"vehicles":] PASSED [ 87%]
+tests/test_serialization.py::test_malformed_json_or_top_level_type[null] PASSED [ 88%]
+tests/test_serialization.py::test_malformed_json_or_top_level_type[[]] PASSED [ 89%]
+tests/test_stateful.py::TestAssignmentMachine::runTest PASSED            [ 90%]
+tests/test_stateful.py::TestNestedLifecycleMachine::runTest PASSED       [ 91%]
+tests/test_unions.py::test_discriminator_selects_exact_branch PASSED     [ 92%]
+tests/test_unions.py::test_error_points_to_only_selected_branch PASSED   [ 93%]
+tests/test_unions.py::test_unknown_discriminator PASSED                  [ 94%]
+tests/test_unions.py::test_missing_discriminator PASSED                  [ 95%]
+tests/test_unions.py::test_selected_branch_constraints PASSED            [ 96%]
+tests/test_unions.py::test_nested_extra_forbidden PASSED                 [ 97%]
+tests/test_unions.py::test_fleet_length_boundaries[0] PASSED             [ 98%]
+tests/test_unions.py::test_fleet_length_boundaries[9] PASSED             [100%]
+
+- generated xml file: C:\Users\dengdan\Desktop\web\Pydantic-analyze\results\task4\junit.xml -
+============================ Hypothesis Statistics ============================
+tests/test_boundaries.py::test_strict_integer_identity:
+
+  - during generate phase (0.08 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_boundaries.py::test_lax_decimal_string_and_strict_rejection:
+
+  - during generate phase (0.08 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_boundaries.py::test_strict_integer_rejects_other_types:
+
+  - during generate phase (0.10 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_boundaries.py::test_integer_constraints_independent_oracle:
+
+  - during generate phase (0.08 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_boundaries.py::test_unicode_length_counts_codepoints:
+
+  - during generate phase (0.14 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_boundaries.py::test_finite_float_identity:
+
+  - during generate phase (0.16 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_boundaries.py::test_nested_unicode_error_formatting:
+
+  - during generate phase (0.45 seconds):
+    - Typical runtimes: ~ 0-3 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_historical_regressions.py::test_issue_5790_recursive_before_validator:
+
+  - during generate phase (0.96 seconds):
+    - Typical runtimes: ~ 0-5 ms, of which ~ 0-4 ms in data generation
+    - 200 passing, 0 failing, and 54 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_historical_regressions.py::test_issue_5825_computed_field_alias:
+
+  - during generate phase (0.13 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_historical_regressions.py::test_issue_7158_json_computed_roundtrip:
+
+  - during generate phase (0.42 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which ~ 0-1 ms in data generation
+    - 200 passing, 0 failing, and 34 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_historical_regressions.py::test_issue_7468_after_validator_strict_date:
+
+  - during generate phase (0.18 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_historical_regressions.py::test_issue_9216_construct_alias_choices:
+
+  - during generate phase (0.13 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_historical_regressions.py::test_issue_9239_construct_alias_path:
+
+  - during generate phase (0.19 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_historical_regressions.py::test_issue_11681_strict_mapping_key_constraint:
+
+  - during generate phase (0.19 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[None-False-None]:
+
+  - during generate phase (0.17 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[None-False-False]:
+
+  - during generate phase (0.19 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[None-False-True]:
+
+  - during generate phase (0.20 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[None-True-None]:
+
+  - during generate phase (0.32 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[None-True-False]:
+
+  - during generate phase (0.20 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[None-True-True]:
+
+  - during generate phase (0.24 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[False-False-None]:
+
+  - during generate phase (0.21 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[False-False-False]:
+
+  - during generate phase (0.23 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[False-False-True]:
+
+  - during generate phase (0.18 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[False-True-None]:
+
+  - during generate phase (0.16 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[False-True-False]:
+
+  - during generate phase (0.16 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[False-True-True]:
+
+  - during generate phase (0.17 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[True-False-None]:
+
+  - during generate phase (0.22 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[True-False-False]:
+
+  - during generate phase (0.18 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[True-False-True]:
+
+  - during generate phase (0.17 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[True-True-None]:
+
+  - during generate phase (0.15 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[True-True-False]:
+
+  - during generate phase (0.17 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_strict_precedence[True-True-True]:
+
+  - during generate phase (0.22 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_alias_collision_extra_policy[allow]:
+
+  - during generate phase (0.14 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_alias_collision_extra_policy[ignore]:
+
+  - during generate phase (0.13 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_alias_collision_extra_policy[forbid]:
+
+  - during generate phase (0.16 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_directional_alias_roundtrip:
+
+  - during generate phase (0.18 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[False-False-False]:
+
+  - during generate phase (0.47 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[False-False-True]:
+
+  - during generate phase (0.43 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 2 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[False-True-False]:
+
+  - during generate phase (0.50 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 5 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[False-True-True]:
+
+  - during generate phase (0.43 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[True-False-False]:
+
+  - during generate phase (0.42 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 1 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[True-False-True]:
+
+  - during generate phase (0.38 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[True-True-False]:
+
+  - during generate phase (0.52 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_explicit_none_unset_and_exclusion[True-True-True]:
+
+  - during generate phase (0.35 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_tagged_union_order_does_not_change_branch:
+
+  - during generate phase (0.67 seconds):
+    - Typical runtimes: ~ 0-3 ms, of which ~ 0-2 ms in data generation
+    - 200 passing, 0 failing, and 17 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_nested_validator_order_and_short_circuit[python]:
+
+  - during generate phase (0.17 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_nested_validator_order_and_short_circuit[json]:
+
+  - during generate phase (0.16 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_default_factory_validation_policy[False]:
+
+  - during generate phase (0.33 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_interactions.py::test_default_factory_validation_policy[True]:
+
+  - during generate phase (0.39 seconds):
+    - Typical runtimes: ~ 0-2 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_known_issue.py::test_alias_extra_does_not_overwrite_validated_value:
+
+  - during generate phase (0.07 seconds):
+    - Typical runtimes: ~ 0-42 ms, of which < 1ms in data generation
+    - 0 passing, 10 failing, and 0 invalid test cases
+    - Found 1 distinct error in this phase
+
+  - during shrink phase (0.01 seconds):
+    - Typical runtimes: ~ 3ms, of which < 1ms in data generation
+    - 0 passing, 1 failing, and 0 invalid test cases
+    - Tried 1 shrinks of which 0 were successful
+
+  - during explain phase (0.25 seconds):
+    - Typical runtimes: ~ 0-3 ms, of which < 1ms in data generation
+    - 0 passing, 94 failing, and 0 invalid test cases
+
+  - Stopped because nothing left to do
+
+
+tests/test_mutation_contracts.py::test_upper_bound_contract:
+
+  - during generate phase (0.14 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_mutation_contracts.py::test_codepoint_length_contract:
+
+  - during generate phase (0.02 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 24 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because nothing left to do
+
+
+tests/test_mutation_contracts.py::test_discriminator_retention_contract:
+
+  - during generate phase (0.01 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 8 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because nothing left to do
+
+
+tests/test_mutation_contracts.py::test_union_branch_contract:
+
+  - during generate phase (0.11 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_mutation_contracts.py::test_default_isolation_contract:
+
+  - during generate phase (0.09 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_mutation_contracts.py::test_assignment_validation_contract:
+
+  - during generate phase (0.16 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_serialization.py::test_json_roundtrip_preserves_values_and_types:
+
+  - during generate phase (0.85 seconds):
+    - Typical runtimes: ~ 1-4 ms, of which ~ 0-3 ms in data generation
+    - 200 passing, 0 failing, and 18 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_serialization.py::test_alias_and_field_name_equivalent:
+
+  - during generate phase (0.61 seconds):
+    - Typical runtimes: ~ 0-3 ms, of which ~ 0-3 ms in data generation
+    - 200 passing, 0 failing, and 44 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_serialization.py::test_tag_preserved_by_default_dump:
+
+  - during generate phase (0.72 seconds):
+    - Typical runtimes: ~ 0-3 ms, of which ~ 0-3 ms in data generation
+    - 200 passing, 0 failing, and 19 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_serialization.py::test_exclude_defaults_can_remove_discriminator:
+
+  - during generate phase (0.81 seconds):
+    - Typical runtimes: ~ 0-4 ms, of which ~ 0-3 ms in data generation
+    - 200 passing, 0 failing, and 14 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_serialization.py::test_strict_date_entrypoints_have_documented_difference:
+
+  - during generate phase (0.34 seconds):
+    - Typical runtimes: ~ 0-2 ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_stateful.py::TestAssignmentMachine::runTest:
+
+  - during generate phase (0.60 seconds):
+    - Typical runtimes: ~ 5-15 ms, of which ~ 3-11 ms in data generation
+    - 40 passing, 0 failing, and 1 invalid test cases
+    - Events:
+      * 75.61%, Retried draw from sampled_from([Rule(function=deep_copy_isolation, _cached_hash=-341057709182852968), Rule(function=json_roundtrip, _cached_hash=-1053372598353848851), Rule(function=append_tag, arguments={'value': text(alphabet='abc中文', max_size=8)}, _cached_hash=7071952458664322228, arguments_strategies={'value': text(alphabet='abc中文', max_size=8)}), Rule(function=assign_valid, arguments={'value': integers(min_value=0, max_value=10000)}, _cached_hash=7211844232621612094, arguments_strategies={'value': integers(min_value=0, max_value=10000)}), Rule(function=reject_invalid_assignment, arguments={'value': one_of(integers(min_value=-10000, max_value=-1), integers(min_value=10001, max_value=20000), text(max_size=10))}, _cached_hash=-6382651481635153171, arguments_strategies={'value': one_of(integers(min_value=-10000, max_value=-1), integers(min_value=10001, max_value=20000), text(max_size=10))})]).filter(RuleStrategy(machine=AssignmentMachine({...}))._rule_is_enabled) to satisfy filter
+
+  - Stopped because settings.max_examples=40
+
+
+tests/test_stateful.py::TestNestedLifecycleMachine::runTest:
+
+  - during generate phase (0.74 seconds):
+    - Typical runtimes: ~ 3-23 ms, of which ~ 2-21 ms in data generation
+    - 40 passing, 0 failing, and 3 invalid test cases
+    - Events:
+      * 60.47%, Retried draw from sampled_from([Rule(function=explicitly_revalidate, _cached_hash=-6633239492646014320), Rule(function=mutate_container_without_assignment, _cached_hash=3310760371359012033), Rule(function=shallow_and_deep_copy, _cached_hash=3875131736730595572), Rule(function=append_valid, arguments={'value': integers(min_value=0, max_value=10)}, _cached_hash=4200501205424010428, arguments_strategies={'value': integers(min_value=0, max_value=10)}), Rule(function=replace_with_valid_list, arguments={'values': lists(integers(min_value=0, max_value=10), max_size=6)}, _cached_hash=-695715486279279908, arguments_strategies={'values': lists(integers(min_value=0, max_value=10), max_size=6)})]).filter(RuleStrategy(machine=NestedLifecycleMachine({...}))._rule_is_enabled) to satisfy filter
+
+  - Stopped because settings.max_examples=40
+
+
+tests/test_unions.py::test_discriminator_selects_exact_branch:
+
+  - during generate phase (0.80 seconds):
+    - Typical runtimes: ~ 0-3 ms, of which ~ 0-3 ms in data generation
+    - 200 passing, 0 failing, and 25 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_unions.py::test_error_points_to_only_selected_branch:
+
+  - during generate phase (0.62 seconds):
+    - Typical runtimes: ~ 0-3 ms, of which ~ 0-2 ms in data generation
+    - 200 passing, 0 failing, and 11 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_unions.py::test_unknown_discriminator:
+
+  - during generate phase (0.22 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_unions.py::test_missing_discriminator:
+
+  - during generate phase (0.01 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 8 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because nothing left to do
+
+
+tests/test_unions.py::test_selected_branch_constraints:
+
+  - during generate phase (0.19 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+tests/test_unions.py::test_nested_extra_forbidden:
+
+  - during generate phase (0.75 seconds):
+    - Typical runtimes: ~ 0-3 ms, of which ~ 0-2 ms in data generation
+    - 200 passing, 0 failing, and 27 invalid test cases
+
+  - Stopped because settings.max_examples=200
+
+
+=========================== short test summary info ===========================
+XFAIL tests/test_known_issue.py::test_alias_extra_does_not_overwrite_validated_value - 已有报告 #12884：extra 与字段名冲突可能覆盖 model_dump 输出；修复后应 XPASS 并复核
+======================= 94 passed, 1 xfailed in 22.65s ========================

@@ -1,0 +1,1 @@
+Wrote JSON report to C:\Users\dengdan\Desktop\web\Pydantic-analyze\results\task4\coverage.json

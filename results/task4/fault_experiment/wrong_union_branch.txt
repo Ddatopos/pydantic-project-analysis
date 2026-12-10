@@ -1,0 +1,42 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.4, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\dengdan\Desktop\web\Pydantic-analyze\.venv-task4\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'course' -> database=None, deadline=None, print_blob=True, max_examples=200, derandomize=True
+rootdir: C:\Users\dengdan\Desktop\web\Pydantic-analyze
+configfile: pytest.ini
+plugins: hypothesis-6.170.38
+collecting ... collected 6 items
+
+tests/test_mutation_contracts.py::test_upper_bound_contract PASSED       [ 16%]
+tests/test_mutation_contracts.py::test_codepoint_length_contract PASSED  [ 33%]
+tests/test_mutation_contracts.py::test_discriminator_retention_contract PASSED [ 50%]
+tests/test_mutation_contracts.py::test_union_branch_contract FAILED      [ 66%]
+tests/test_mutation_contracts.py::test_default_isolation_contract PASSED [ 83%]
+tests/test_mutation_contracts.py::test_assignment_validation_contract PASSED [100%]
+
+================================== FAILURES ===================================
+_________________________ test_union_branch_contract __________________________
+tests\test_mutation_contracts.py:33: in test_union_branch_contract
+    def test_union_branch_contract(capacity):
+                   ^^^
+tests\test_mutation_contracts.py:35: in test_union_branch_contract
+    assert dump_fleet(data) == data
+E   AssertionError: assert {'vehicles': ... 'seats': 1}]} == {'vehicles': ...d': 'truck'}]}
+E     
+E     Differing items:
+E     {'vehicles': [{'kind': 'car', 'seats': 1}]} != {'vehicles': [{'capacity': 1, 'kind': 'truck'}]}
+E     
+E     Full diff:
+E       {
+E           'vehicles': [...
+E     
+E     ...Full output truncated (10 lines hidden), use '-vv' to show
+E   Failing test case: test_union_branch_contract(
+E       capacity=1,  # or any other generated value
+E   )
+E   
+E   You can reproduce this test case by temporarily adding @reproduce_failure('6.170.38', b'AEEB') as a decorator on your test function
+- generated xml file: C:\Users\dengdan\Desktop\web\Pydantic-analyze\results\task4\fault_experiment\wrong_union_branch.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_mutation_contracts.py::test_union_branch_contract - Asserti...
+========================= 1 failed, 5 passed in 1.13s =========================
