@@ -1,4 +1,3 @@
-"""Analyze commit.csv only. Run: python analyze_commits.py"""
 import json
 import re
 from pathlib import Path
