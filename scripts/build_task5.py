@@ -1,13 +1,20 @@
-"""Read task 2–4 outputs and generate the task 5 charts and dashboard data."""
+"""Build task 5 with matplotlib and markdown-it-py.
+
+Install dependencies with: python -m pip install matplotlib markdown-it-py
+"""
 
 import csv
 import json
+import posixpath
 from datetime import date, timedelta
+from os.path import relpath
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
 
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
+from markdown_it import MarkdownIt
 from matplotlib import font_manager
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 
@@ -168,6 +175,91 @@ def test_chart(path, standard, stress):
     save_chart(figure, path)
 
 
+def write_report(path, source, title, section):
+    parser = MarkdownIt("commonmark", {"html": False}).enable("table")
+    environment = {}
+    tokens = parser.parse(source.read_text(encoding="utf-8-sig"), environment)
+    source_directory = Path(relpath(source.parent, OUTPUT)).as_posix()
+    attributes = {"link_open": "href", "image": "src"}
+    for block in tokens:
+        for token in block.children or ():
+            attribute = attributes.get(token.type)
+            if attribute is None:
+                continue
+            location = urlsplit(token.attrGet(attribute) or "")
+            if location.scheme or location.netloc or not location.path or location.path.startswith("/"):
+                continue
+            relative_path = posixpath.normpath(posixpath.join(source_directory, location.path))
+            token.attrSet(attribute, location._replace(path=relative_path).geturl())
+
+    content = parser.renderer.render(tokens, parser.options, environment)
+    content = content.replace("<table>\n", '<div class="table-scroll">\n<table>\n')
+    content = content.replace("</table>\n", "</table>\n</div>\n")
+    document = f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <style>
+    :root {{
+      color-scheme: light;
+      color: #182e28;
+      background: #f3f6f2;
+      font: 1rem/1.65 "DengXian", "PingFang SC", "WenQuanYi Micro Hei", system-ui, sans-serif;
+    }}
+    body {{ margin: 0; }}
+    .wrap {{ width: min(960px, calc(100% - 32px)); margin-inline: auto; }}
+    nav {{ padding-block: 18px; }}
+    a {{ color: #125f4d; text-underline-offset: .22em; }}
+    a:focus-visible {{ outline: 2px solid #125f4d; outline-offset: 3px; }}
+    article {{
+      margin-bottom: 36px;
+      padding: clamp(16px, 4vw, 40px);
+      border: 1px solid #d7e2db;
+      border-radius: 14px;
+      background: #fff;
+      overflow-wrap: anywhere;
+    }}
+    h1, h2 {{
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+      line-height: 1.35;
+    }}
+    h1 {{ margin: 0 0 .65em; color: #125f4d; font-size: clamp(1.6rem, 4vw, 2.45rem); }}
+    h2 {{ margin: 1.6em 0 .55em; font-size: 1.3rem; }}
+    h3 {{ margin: 1.15em 0 .4em; font-size: 1.1rem; }}
+    p {{ margin-block: .7em; }}
+    code {{ padding: .1em .28em; border-radius: 4px; background: #edf3ef; font-size: .9em; }}
+    pre {{ overflow-x: auto; padding: .8em 1em; background: #edf3ef; border-radius: 8px; }}
+    pre code {{ padding: 0; }}
+    .table-scroll {{
+      overflow-x: auto;
+      margin-block: .75em 1.3em;
+      border: 1px solid #d7e2db;
+      border-radius: 8px;
+    }}
+    table {{ width: 100%; border-collapse: collapse; font-size: .94rem; }}
+    th, td {{ padding: .5em .7em; text-align: left; vertical-align: top; border-bottom: 1px solid #e5ece7; }}
+    th {{ background: #eaf2ed; }}
+    tbody tr:nth-child(even) {{ background: #f7faf8; }}
+    tbody tr:last-child td {{ border-bottom: 0; }}
+  </style>
+</head>
+<body>
+  <nav class="wrap" aria-label="报告导航">
+    <a href="../../scripts/task5_report.html#{section}">← 返回汇总页</a>
+  </nav>
+  <main class="wrap">
+    <article>
+{content.rstrip()}
+    </article>
+  </main>
+</body>
+</html>
+"""
+    path.write_text(document, encoding="utf-8")
+
+
 def main():
     plt.switch_backend("Agg")
     plt.rcParams.update({
@@ -265,16 +357,34 @@ def main():
         ))
         category_chart(staging / "issue_types.png", issue_types, ISSUE_LABELS, "bug", RUST)
         test_chart(staging / "test_checks.png", standard, stress)
+        write_report(
+            staging / "commit_report.html",
+            RESULTS / "task2/汇总报告.md",
+            "任务二 · 提交统计报告",
+            "commits",
+        )
+        write_report(
+            staging / "issue_report.html",
+            RESULTS / "task3/task3_summary.md",
+            "任务三 · Issue 分析报告",
+            "issues",
+        )
+        write_report(
+            staging / "test_report.html",
+            task4 / "测试报告.md",
+            "任务四 · 自动化测试报告",
+            "tests",
+        )
 
         summary = "window.task5Report = " + json.dumps(dashboard, ensure_ascii=False, indent=2) + ";\n"
         (staging / "report_data.js").write_text(summary, encoding="utf-8")
 
         OUTPUT.mkdir(exist_ok=True)
-        for chart in staging.glob("*.png"):
-            chart.replace(OUTPUT / chart.name)
+        for artifact in [*staging.glob("*.png"), *staging.glob("*.html")]:
+            artifact.replace(OUTPUT / artifact.name)
         (staging / "report_data.js").replace(OUTPUT / "report_data.js")
 
-    print(f"已生成 5 张图表和页面数据：{OUTPUT}")
+    print(f"已生成 5 张图表、3 份 HTML 报告和页面数据：{OUTPUT}")
     print(f"在浏览器打开：{RESULTS.parent / 'scripts/task5_report.html'}")
 
 
