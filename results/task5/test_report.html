@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>任务四 · 自动化测试报告</title>
+  <style>
+    :root {
+      color-scheme: light;
+      color: #182e28;
+      background: #f3f6f2;
+      font: 1rem/1.65 "DengXian", "PingFang SC", "WenQuanYi Micro Hei", system-ui, sans-serif;
+    }
+    body { margin: 0; }
+    .wrap { width: min(960px, calc(100% - 32px)); margin-inline: auto; }
+    nav { padding-block: 18px; }
+    a { color: #125f4d; text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid #125f4d; outline-offset: 3px; }
+    article {
+      margin-bottom: 36px;
+      padding: clamp(16px, 4vw, 40px);
+      border: 1px solid #d7e2db;
+      border-radius: 14px;
+      background: #fff;
+      overflow-wrap: anywhere;
+    }
+    h1, h2 {
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+      line-height: 1.35;
+    }
+    h1 { margin: 0 0 .65em; color: #125f4d; font-size: clamp(1.6rem, 4vw, 2.45rem); }
+    h2 { margin: 1.6em 0 .55em; font-size: 1.3rem; }
+    h3 { margin: 1.15em 0 .4em; font-size: 1.1rem; }
+    p { margin-block: .7em; }
+    code { padding: .1em .28em; border-radius: 4px; background: #edf3ef; font-size: .9em; }
+    pre { overflow-x: auto; padding: .8em 1em; background: #edf3ef; border-radius: 8px; }
+    pre code { padding: 0; }
+    .table-scroll {
+      overflow-x: auto;
+      margin-block: .75em 1.3em;
+      border: 1px solid #d7e2db;
+      border-radius: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+    th, td { padding: .5em .7em; text-align: left; vertical-align: top; border-bottom: 1px solid #e5ece7; }
+    th { background: #eaf2ed; }
+    tbody tr:nth-child(even) { background: #f7faf8; }
+    tbody tr:last-child td { border-bottom: 0; }
+  </style>
+</head>
+<body>
+  <nav class="wrap" aria-label="报告导航">
+    <a href="../../scripts/task5_report.html#tests">← 返回汇总页</a>
+  </nav>
+  <main class="wrap">
+    <article>
+<h1>任务四：基于历史分析的 Pydantic 自动化输入测试报告</h1>
+<p>实验日期：2026-12-10。范围：任务四，未开展任务五的绘图或 HTML 展示。</p>
+<p>本报告对应加强版：95项正式测试、12个历史案例映射、35格功能交互矩阵、6种人工故障和2个状态机。相较第一版，重点增加了历史触发结构、功能组合和连续操作；没有仅靠提高样例数量增加测试规模。</p>
+<h2>1. 目标与选题依据</h2>
+<p>Pydantic 根据 Python 类型注解验证外部数据，并提供类型转换、嵌套模型和序列化。输入组合和边界值众多，适合使用 Hypothesis 自动生成输入，再由 pytest 判断契约是否满足。</p>
+<p>任务二统计了 7601 条提交，其中规则命中 <code>fix</code> 的标题 912 条（12.0%）。由于没有可靠的 diffstat 和文件路径，不能推出高风险模块排名。本实验只补充审阅原始标题，选用明确涉及 Unicode 长度、判别联合、别名和严格日期行为的提交作为历史线索。</p>
+<p>任务三统计了 3757 条 Issue，其中 <code>bug V2</code> 标签 1953 条；标题包含 json/validation/union/serialization/nested/alias 等高频词。结合正文定向审阅，选择三组范围有限、预期可判断的功能：</p>
+<ol>
+<li><strong>基础类型与边界约束</strong>：整数的 strict/lax、上下界和倍数、Unicode 长度、有限浮点、错误格式化。</li>
+<li><strong>判别联合与嵌套结构</strong>：分支类型、列表长度、字段约束、extra 拒绝和错误定位。</li>
+<li><strong>JSON 与序列化</strong>：语义等价输入的入口比较、别名、往返稳定性、有损排除和已有报告探针。</li>
+</ol>
+<p>以上是定向选择，不是随机抽样，也不是各领域真实缺陷率的估计。完整策略、用例矩阵和命令见 <a href="../../tests/README.md">测试说明</a>；原始报告和提交字段导出于 <a href="../task4/historical_evidence.json">historical_evidence.json</a>，可用输入 SHA-256 清单核对数据和代码。</p>
+<h2>2. 实验环境与方法</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>固定值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>CPython 3.11.4，Windows</td>
+</tr>
+<tr>
+<td>Pydantic / pydantic-core</td>
+<td>2.13.4 / 2.46.4</td>
+</tr>
+<tr>
+<td>Hypothesis</td>
+<td>6.170.38</td>
+</tr>
+<tr>
+<td>pytest</td>
+<td>8.4.2</td>
+</tr>
+<tr>
+<td>coverage</td>
+<td>7.18.0</td>
+</tr>
+<tr>
+<td>标准轮</td>
+<td>course，每属性 max_examples=200</td>
+</tr>
+<tr>
+<td>加强轮</td>
+<td>stress，每属性 max_examples=2000</td>
+</tr>
+<tr>
+<td>随机与缓存</td>
+<td>derandomize=True，database=None</td>
+</tr>
+<tr>
+<td>状态机标准轮</td>
+<td>每机器最多40个有效序列，每序列最多25步</td>
+</tr>
+<tr>
+<td>状态机加强轮</td>
+<td>每机器最多200个有效序列，每序列最多50步</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>共 <strong>39 个 Hypothesis 属性测试函数</strong>，经参数化展开为67项，其中1项是已有报告探针；另有26项固定/参数化测试和2项状态机，包含 <code>cases.json</code> 中16条可读用例。pytest 共收集 <strong>95项</strong>。<code>@example</code> 固定保留整数极值、边界、俄文、emoji、组合字符和历史报告原值。判定依据包括 Python 的类型、比较、取模、<code>len</code>、普通字典/列表参考状态及标准库 <code>json.loads</code>，避免仅让 Pydantic 的两个入口互相证明正确。本轮沿用已有依赖，没有安装额外库。</p>
+<p>预期拒绝要检查 <code>ValidationError</code> 的错误码和路径；同时调用 <code>str(error)</code> 和 <code>error.json()</code>，覆盖历史上的异常格式化问题。Union 的相关测试还要求只产生一个选中分支的错误。没有用宽泛的 <code>except Exception</code> 把异常隐藏为通过。</p>
+<h2>3. 实测结果</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align:right">标准轮</th>
+<th style="text-align:right">加强轮</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pytest 收集项</td>
+<td style="text-align:right">95</td>
+<td style="text-align:right">95</td>
+</tr>
+<tr>
+<td>passed</td>
+<td style="text-align:right">94</td>
+<td style="text-align:right">94</td>
+</tr>
+<tr>
+<td>xfailed（已有报告）</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>failed / skipped / xpassed</td>
+<td style="text-align:right">0 / 0 / 0</td>
+<td style="text-align:right">0 / 0 / 0</td>
+</tr>
+<tr>
+<td>pytest 实测耗时（不含独立故障实验）</td>
+<td style="text-align:right">22.65 秒</td>
+<td style="text-align:right">193.50 秒</td>
+</tr>
+<tr>
+<td>accepted 检查记录</td>
+<td style="text-align:right">7369</td>
+<td style="text-align:right">72508</td>
+</tr>
+<tr>
+<td>expected_rejection 检查记录</td>
+<td style="text-align:right">5720</td>
+<td style="text-align:right">55610</td>
+</tr>
+<tr>
+<td>documented_difference 检查记录</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">2000</td>
+</tr>
+<tr>
+<td>known_issue_probe 检查记录</td>
+<td style="text-align:right">106</td>
+<td style="text-align:right">106</td>
+</tr>
+<tr>
+<td>新增历史契约检查记录</td>
+<td style="text-align:right">1409</td>
+<td style="text-align:right">14009</td>
+</tr>
+<tr>
+<td>历史映射符合预期</td>
+<td style="text-align:right">12 / 12</td>
+<td style="text-align:right">12 / 12</td>
+</tr>
+<tr>
+<td>功能交互配置格通过</td>
+<td style="text-align:right">35 / 35</td>
+<td style="text-align:right">35 / 35</td>
+</tr>
+<tr>
+<td>状态机操作种类触达</td>
+<td style="text-align:right">10 / 10</td>
+<td style="text-align:right">10 / 10</td>
+</tr>
+<tr>
+<td>手工故障检出（独立实验）</td>
+<td style="text-align:right">6 / 6</td>
+<td style="text-align:right">6 / 6</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这些检查次数<strong>不是唯一输入数，也不能相加当生成输入总数</strong>。一份字符串输入可同时做宽松接受、严格 Python 拒绝、严格 JSON 拒绝三种检查；历史和交互标签计数还会与接受/拒绝计数重叠。失败探针包含缩减及确认复跑。<code>max_examples</code> 是生成上限，小域可能提前耗尽，例如缺失判别字段的测试只有8种 seats 值；输入域为-100..100的校验器与默认工厂测试，在加强轮也只会穷尽各201个值。显式 <code>@example</code> 另行执行。逐属性 Hypothesis 生成统计以两轮的 <code>pytest_output.txt</code> 为准。</p>
+<p>标准轮记录见 <a href="../task4/test_results.json">test_results.json</a>、<a href="../task4/test_cases.csv">test_cases.csv</a>、<a href="../task4/pytest_output.txt">原始日志</a>、<a href="../task4/junit.xml">JUnit</a>。加强轮对应文件在 <a href="../task4/stress/test_results.json">stress</a>。两个 runner 的 pytest 和 coverage 命令均返回0，历史映射/矩阵/规则检查与故障实验均满足要求，整个 runner 返回0。原始日志中各项 <code>PASSED</code> 表示测试契约满足，包含正常拒绝输入的情况，并不表示所有输入都被接受。JUnit 将预期失败编码为一项 skipped，语义以 JSON 中的 xfailed 字段为准。</p>
+<h2>4. 历史案例核查</h2>
+<p>已审阅12个报告正文，映射目录见 <a href="../../tests/historical_catalog.json">historical_catalog.json</a>，实际执行核对见 <a href="../task4/adequacy_results.json">adequacy_results.json</a>。其中9项为保留关键触发结构的回归契约、1项为报告启发的正确配置、1项为有损配置行为、1项为已有报告探针。报告版本只记录历史来源，本轮没有安装旧版本，也不声称验证了某个上游提交修复该问题。</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>关键结构与断言</th>
+<th>本轮结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#5790</td>
+<td>递归 properties、before校验器、x-扩展字段；逐层对照原输入</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>#5825</td>
+<td>computed_field与alias_generator；普通/别名输出值和键</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>#6448</td>
+<td>错误类型输入含嵌套Unicode模型；异常字符串和JSON可格式化</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>#6542</td>
+<td>max_length=32；原始俄文样例及码点边界</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>#7158</td>
+<td>Json[list[int]]、computed_field、extra=forbid与round_trip</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>#7468</td>
+<td>after校验器与strict日期；保留2000-01-01原值</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>#9216</td>
+<td>AliasChoices、缺失必填字段的model_construct及已有值</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>#9239</td>
+<td>AliasPath(data,value)与model_construct(value=...)</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>#9498</td>
+<td>元素级判别联合错误路径与分支隔离，改正原报告注解位置</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>#11681</td>
+<td>strict Mapping键的max_length=50，Python与JSON入口</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>#11802</td>
+<td>排除默认判别字段后预期拒绝，不作为新缺陷</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>#12884</td>
+<td>extra与字段名冲突，校验值被导出覆盖</td>
+<td>预期失败，已有报告复现</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>新增7项的原始值均由显式样例或固定结构保留，再通过Hypothesis扩展。#5790将可空字段注解显式写为可空，并复制输入避免原地修改；#9216将弃用的dict()改为model_dump()；其余重命名和模型替换均在目录中标明。通过只说明当前版本满足这些契约，不能证明历史所有变体均已修复。</p>
+<h3>Unicode 历史案例 #6542 / #6448</h3>
+<p>在所测版本上，俄文字母 <code>'а' * 25</code>、32 个 emoji 等输入正常接受，33 个码点触发预期的 <code>string_too_long</code>；嵌套错误输入可生成 <code>int_type</code> 并正常格式化，没有观察到报告中的 panic。只能说明这些原始/变体输入在本版本与环境中的结果，不能据此宣布历史报告所有情况都已修复。</p>
+<h3>判别联合案例 #9498</h3>
+<p>把 discriminator 放在列表元素的 <code>Annotated[Car | Truck, Field(...)]</code> 上，对混合列表和单点无效变异验证了类型选择与错误路径隔离。原报告的列表注解方式与本实验不同，因此这是受报告启发的正确配置检查，不是对原报告的逐字复现。</p>
+<h3>默认值排除案例 #11802</h3>
+<p>默认序列化保留标签并能往返；<code>exclude_defaults=True</code> 会删除默认的 <code>kind</code>，即使 <code>round_trip=True</code> 仍会在重新验证时得到 <code>union_tag_not_found</code>。本实验明确核查这种有损配置行为。采集快照中该报告为 <code>closed/not_planned</code>，不能把这一预期拒绝记为新缺陷。</p>
+<p>严格日期也单独核查：Python dict 中的日期字符串在 <code>strict=True</code> 下被拒绝，而 JSON 字符串在严格模式中可被接受。这是官方严格模式文档描述的入口差异，未纳入无条件的“两个入口完全一致”断言。</p>
+<h3>已有报告 #12884：别名与 extra 冲突</h3>
+<p>在 Pydantic 2.13.4 上仍可复现。Hypothesis.find 在 <code>{'X': n, 'x': n+1}</code>、n∈[-1000,1000] 的域内得到缩减反例：</p>
+<pre><code class="language-python">from pydantic import BaseModel, ConfigDict, Field
+
+class Model(BaseModel):
+    model_config = ConfigDict(extra='allow')
+    x: int = Field(alias='X')
+
+model = Model.model_validate({'X': 0, 'x': 1})
+print(model.x)                  # 0
+print(model.model_extra)        # {'x': 1}
+print(model.model_dump())       # {'x': 1}
+print(model.model_dump_json())  # {&quot;x&quot;:0,&quot;x&quot;:1}
+</code></pre>
+<p>校验后的声明字段值与字典序列化结果不同；JSON 还含重复的 <code>x</code> 键。标准库按键值对读取的结果已保存，避免普通 JSON 字典解析掩盖重复键。详见 <a href="../task4/known_issue_probe.json">缩减反例</a>。这是<strong>已有报告的复现，不是新发现</strong>，本实验没有联系上游。</p>
+<p>该项单列为 <code>xfail(strict=True, raises=AssertionError)</code>，只容许最终的值一致性断言失败；校验前提改变会正常报错。未来修复后 XPASS 会令测试失败，提醒维护者复核并取消 xfail。关闭 xfail 后的独立运行实际得到 <code>assert 1 == 0</code>、<code>value=0</code>，详见 <a href="../task4/known_issue_reproduction.txt">独立失败复现日志</a>。该演示故意失败，不属于上表两轮正式实验的意外失败。</p>
+<h2>5. 功能交互测试</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>组合</th>
+<th style="text-align:right">参数格</th>
+<th>判定方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型strict × 字段strict × 运行时strict</td>
+<td style="text-align:right">18</td>
+<td>独立计算运行时 &gt; 字段 &gt; 模型的优先级；同时检查int、str、bool及两个入口</td>
+</tr>
+<tr>
+<td>别名冲突 × extra策略</td>
+<td style="text-align:right">3</td>
+<td>allow/ignore/forbid；使用别名导出时对照预期字典，冲突字段名导出另由已有报告探针检查</td>
+</tr>
+<tr>
+<td>exclude_unset × exclude_defaults × exclude_none</td>
+<td style="text-align:right">8</td>
+<td>从输入提供字段集合、默认值和实际值独立计算期望结果</td>
+</tr>
+<tr>
+<td>嵌套before/after/wrap × Python/JSON</td>
+<td style="text-align:right">2</td>
+<td>检查调用顺序及约束失败时的短路轨迹</td>
+</tr>
+<tr>
+<td>默认工厂 × validate_default</td>
+<td style="text-align:right">2</td>
+<td>区分默认字符串是否经过int校验，检查值和实际类型</td>
+</tr>
+<tr>
+<td>输入/输出定向别名</td>
+<td style="text-align:right">1</td>
+<td>AliasChoices接受输入键与输出键，显式检查输出字典及往返</td>
+</tr>
+<tr>
+<td>判别Union的分支顺序</td>
+<td style="text-align:right">1</td>
+<td>交换两个分支声明顺序，值与实际分支类型保持一致</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>共35格，两轮全部实际执行并通过。交互格和每格生成的输入分别计数，不能将35格称为覆盖所有配置组合。对普通smart Union没有套用“顺序无关”的断言。</p>
+<h2>6. 人工故障检出实验</h2>
+<p>在 <code>fault_lab.py</code> 的独立模型/导出函数中注入故障，不修改Pydantic源码。<code>test_mutation_contracts.py</code> 的同一组六个属性契约分别在8个新子进程中运行：健康控制、等价控制及6种故障。每轮另有48个契约执行项，与正式95项分开；两轮的故障实验均固定course预算。</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>变体</th>
+<th>预期检测契约</th>
+<th>日志中的缩减反例</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>移除数值上界</td>
+<td>upper_bound</td>
+<td>value=9</td>
+<td>检出</td>
+</tr>
+<tr>
+<td>码点长度误作UTF-8字节长度</td>
+<td>codepoint_length</td>
+<td>9个emoji</td>
+<td>检出</td>
+</tr>
+<tr>
+<td>序列化丢失判别标签</td>
+<td>discriminator_retention</td>
+<td>seats=1</td>
+<td>检出</td>
+</tr>
+<tr>
+<td>truck按car分支导出</td>
+<td>union_branch</td>
+<td>capacity=1</td>
+<td>检出</td>
+</tr>
+<tr>
+<td>默认列表由多个实例共享</td>
+<td>default_isolation</td>
+<td>value=0</td>
+<td>检出</td>
+</tr>
+<tr>
+<td>关闭赋值校验</td>
+<td>assignment_validation</td>
+<td>value=9</td>
+<td>检出</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>以上反例均是在各自策略域内缩减，并非证明全局最小。移除上界还被赋值契约检出，丢标签还被truck分支契约检出。健康控制和仅改变字典插入顺序的等价控制各6项全部通过，没有被值语义断言误杀。</p>
+<p>检出条件不仅是非零退出码：必须收集6项、无setup/collection error，且指定契约真实失败。日志保留了缺少预期ValidationError、值不一致或非预期拒绝的细节以及Hypothesis复现提示。故障子进程退出1是预期检出；若变体存活、控制失败或出现运行错误，runner返回非零。</p>
+<p>两轮结果均为 <strong>6/6手工故障检出、两个控制组通过</strong>。证据见 <a href="../task4/fault_results.json">fault_results.json</a> 与 <a href="../task4/fault_experiment/missing_upper_bound.txt">逐变体日志</a>，加强轮同名文件位于stress目录。这个比例只能证明这组契约对六种定向人工故障有敏感性，不是Pydantic源码变异分数，也不是实际缺陷检出率。</p>
+<h2>7. 状态机测试</h2>
+<p><code>AssignmentMachine</code>以普通字典为参考状态，生成合法赋值、非法赋值、追加标签、JSON往返和深复制操作。每步不变式检查模型值与参考状态一致，并确认另一实例的默认列表不受影响。非法赋值只涉及声明字段约束，不将结论扩展为所有after校验器都有事务回滚。</p>
+<p><code>NestedLifecycleMachine</code>以普通列表为参考状态，生成合法追加、非法原地追加、替换列表、显式重验证、深浅复制。它专门区分 <code>validate_assignment</code> 与列表自身append：原地追加不触发字段赋值校验，但 <code>revalidate_instances='always'</code> 下显式重新校验必须拒绝非法元素，并报告正确下标。深复制不共享列表，浅复制允许共享。</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th style="text-align:right">标准轮触达次数</th>
+<th style="text-align:right">加强轮触达次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>合法赋值</td>
+<td style="text-align:right">69</td>
+<td style="text-align:right">2779</td>
+</tr>
+<tr>
+<td>非法赋值拒绝</td>
+<td style="text-align:right">152</td>
+<td style="text-align:right">2268</td>
+</tr>
+<tr>
+<td>追加标签</td>
+<td style="text-align:right">177</td>
+<td style="text-align:right">1374</td>
+</tr>
+<tr>
+<td>JSON往返</td>
+<td style="text-align:right">231</td>
+<td style="text-align:right">1498</td>
+</tr>
+<tr>
+<td>深复制隔离</td>
+<td style="text-align:right">297</td>
+<td style="text-align:right">1687</td>
+</tr>
+<tr>
+<td>嵌套列表合法追加</td>
+<td style="text-align:right">346</td>
+<td style="text-align:right">1397</td>
+</tr>
+<tr>
+<td>原地追加非法元素</td>
+<td style="text-align:right">95</td>
+<td style="text-align:right">1493</td>
+</tr>
+<tr>
+<td>替换为合法列表</td>
+<td style="text-align:right">282</td>
+<td style="text-align:right">2467</td>
+</tr>
+<tr>
+<td>显式重验证</td>
+<td style="text-align:right">180</td>
+<td style="text-align:right">2845</td>
+</tr>
+<tr>
+<td>深浅复制语义</td>
+<td style="text-align:right">94</td>
+<td style="text-align:right">1281</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>两轮全部10种操作均触达，两个参考状态不变式均通过。操作计数包含跨序列重复，不代表唯一状态数。标准轮构造器调用41/43次、加强轮201/201次，包含框架初始化、探索和重试，不等于完成的有效序列数；序列预算以设置和Hypothesis统计为准。没有观察到状态机失败，因此没有虚构可疑操作序列或反例。</p>
+<h2>8. 覆盖率与局限</h2>
+<p>标准轮 Python 行覆盖为 <strong>3772 / 16910 = 22.31%</strong>，第一版为3390行、20.05%。完整文件和行号记录在 <a href="../task4/coverage.json">coverage.json</a>。该数值是 <code>--source=pydantic</code> 的已安装库 Python 源码覆盖率，<strong>不含 Rust 扩展 pydantic-core</strong>，也不是仅对本次选定功能计算的覆盖率；独立故障子进程不计入正式覆盖率。增强效果主要由历史触发结构、配置格、状态机规则和故障检出证明，不能仅由覆盖率增幅推断。</p>
+<p>本实验只固定了一个Python/Pydantic版本和一种操作系统；未执行多版本回归矩阵、性能压测、泛型/Schema生成或所有网络类型。递归模型只覆盖max_leaves=8的扩展字段树；交互矩阵只覆盖列出的组合。Unicode JSON域排除了代理码点，基础整数往返主体限制在64位有符号范围；有限浮点检查与NaN/无穷拒绝分开。没有覆盖任意恶意对象或所有JSON解析语法。人工故障是人为定向选择，无法说明未设计到的故障检出能力。</p>
+<p>在本次约束范围内，两轮没有发现需要新增上游报告的意外差异；复现了一个已有的别名冲突报告，并保留了可追溯的缩减证据。通过结果不构成“Pydantic 没有缺陷”的结论。</p>
+<h2>9. 交付与重新运行</h2>
+<ul>
+<li><code>tests/</code>：模型、策略、39个属性函数、2个状态机、固定用例、历史映射目录、独立故障模型/契约、结果采集、一键运行与证据检查。</li>
+<li><code>requirements-task4.txt</code>、<code>pytest.ini</code>：锁定依赖与 pytest 配置。</li>
+<li><code>results/task4/</code>：两轮机器可读结果、CSV用例执行表、日志、JUnit、覆盖率、12项来源证据、缩减反例、环境与哈希清单、本报告；新增 <code>adequacy_results.json</code>、<code>fault_results.json</code> 和 <code>fault_experiment/</code>。</li>
+</ul>
+<p>在根目录运行 <code>.\.venv-task4\Scripts\python.exe -m tests.run_task4</code> 可重建标准轮机器结果；加强轮追加 <code>--profile stress --output results/task4/stress</code>。本说明报告和独立失败演示日志不会被 runner 自动改写，后续修改测试后应同步报告数字。项目已有任务二、三的分析脚本与输出未被改写。</p>
+    </article>
+  </main>
+</body>
+</html>
