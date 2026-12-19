@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目与复现说明</title>
+  <style>
+    :root {
+      color-scheme: light;
+      color: #182e28;
+      background: #f3f6f2;
+      font: 1rem/1.65 "DengXian", "PingFang SC", "WenQuanYi Micro Hei", system-ui, sans-serif;
+    }
+    body { margin: 0; }
+    .wrap { width: min(960px, calc(100% - 32px)); margin-inline: auto; }
+    nav { padding-block: 18px; }
+    a { color: #125f4d; text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid #125f4d; outline-offset: 3px; }
+    article {
+      margin-bottom: 36px;
+      padding: clamp(16px, 4vw, 40px);
+      border: 1px solid #d7e2db;
+      border-radius: 14px;
+      background: #fff;
+      overflow-wrap: anywhere;
+    }
+    h1, h2 {
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+      line-height: 1.35;
+    }
+    h1 { margin: 0 0 .65em; color: #125f4d; font-size: clamp(1.6rem, 4vw, 2.45rem); }
+    h2 { margin: 1.6em 0 .55em; font-size: 1.3rem; }
+    h3 { margin: 1.15em 0 .4em; font-size: 1.1rem; }
+    p { margin-block: .7em; }
+    code { padding: .1em .28em; border-radius: 4px; background: #edf3ef; font-size: .9em; }
+    pre { overflow-x: auto; padding: .8em 1em; background: #edf3ef; border-radius: 8px; }
+    pre code { padding: 0; }
+    .table-scroll {
+      overflow-x: auto;
+      margin-block: .75em 1.3em;
+      border: 1px solid #d7e2db;
+      border-radius: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+    th, td { padding: .5em .7em; text-align: left; vertical-align: top; border-bottom: 1px solid #e5ece7; }
+    th { background: #eaf2ed; }
+    tbody tr:nth-child(even) { background: #f7faf8; }
+    tbody tr:last-child td { border-bottom: 0; }
+  </style>
+</head>
+<body>
+  <nav class="wrap" aria-label="报告导航">
+    <a href="../../scripts/task5_report.html#top">← 返回汇总页</a>
+  </nav>
+  <main class="wrap">
+    <article>
+<h1>Pydantic 提交历史、Issue 与自动化测试分析</h1>
+<p>本项目分析 <a href="https://github.com/pydantic/pydantic">Pydantic</a> 的提交活动和公开 Issue，从历史记录中选取校验边界、判别联合与嵌套模型、JSON 与别名序列化三个方向，用 Hypothesis 生成输入并通过 pytest 验证。</p>
+<p><strong>查看结果</strong>　下载或解压完整仓库后，用浏览器打开 <a href="../../scripts/task5_report.html">汇总首页</a>。保留 <code>scripts/</code> 和 <code>results/</code> 的相对位置即可离线浏览，无需安装 Python。</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>代码与说明</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一 · 数据采集与预处理</td>
+<td><a href="../../scripts/collect_pydantic_data.py">采集脚本</a> · <a href="../../data/README.md">字段说明</a></td>
+<td><a href="../../data/commit.csv">提交记录</a> · <a href="../../data/issue.csv">Issue 记录</a></td>
+</tr>
+<tr>
+<td>二 · 提交统计</td>
+<td><a href="../../scripts/analyze_commits.py">分析脚本</a></td>
+<td><a href="../../results/task2">统计表</a> · <a href="../../results/task5/commit_report.html">提交报告</a></td>
+</tr>
+<tr>
+<td>三 · Issue 分析</td>
+<td><a href="../../scripts/analyze_issue.py">分析脚本</a></td>
+<td><a href="../../results/task3">统计表</a> · <a href="../../results/task5/issue_report.html">Issue 报告</a></td>
+</tr>
+<tr>
+<td>四 · 自动化输入测试</td>
+<td><a href="../../tests">测试代码</a> · <a href="../../tests/README.md">复现说明</a></td>
+<td><a href="../../results/task4">实验记录</a> · <a href="../../results/task5/test_report.html">测试报告</a></td>
+</tr>
+<tr>
+<td>五 · 汇总与可视化</td>
+<td><a href="../../scripts/build_task5.py">绘图和报告脚本</a></td>
+<td><a href="../../scripts/task5_report.html">汇总首页</a> · <a href="../../results/task5">图表与页面数据</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>数据范围与主要结果</h2>
+<p>仓库中的数据采集于 <strong>2026 年 12 月 8 日</strong>，起始日期为 2023 年 1 月 1 日。日期按 UTC 统计，2026 年 12 月只覆盖月初。</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>数据</th>
+<th>当前快照</th>
+<th>统计口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提交</td>
+<td>7,601 条，最新一条为 2026-12-08</td>
+<td>通过 <code>git log --all</code> 汇总本地仓库各引用可达的提交，按哈希去重</td>
+</tr>
+<tr>
+<td>Issue</td>
+<td>3,757 条，最新创建于 2026-12-07</td>
+<td>按创建时间筛选公开 Issue，排除 PR，按编号去重</td>
+</tr>
+<tr>
+<td>自动化测试</td>
+<td>标准轮和加强轮各 95 项，均为 94 项通过、1 项预期失败</td>
+<td>使用 CPython 3.11.4 和 Pydantic 2.13.4，预期失败对应已有报告 <a href="https://github.com/pydantic/pydantic/issues/12884">#12884</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>提交分析</strong>按时间、作者和标题分类。912 条标题命中 <code>fix</code> 规则，约占 12.0%。当前数据的 <code>change_stats_available=no</code>，增删行数和变更文件数均为占位值，无法据此判断变更规模或模块缺陷率。</li>
+<li><strong>Issue 分析</strong>覆盖状态、标签、类型、报告质量和关闭耗时。采集时已关闭 3,212 条，仍开放 545 条。年度表中的 <code>close_rate</code> 用当年关闭数除以当年新增数，分子可能包含往年创建的 Issue。</li>
+<li><strong>自动化测试</strong>包含 12 个历史案例映射、35 个功能交互组合和 2 个状态机。另有 6 种人工故障用于验证测试能否检出错误，结果与正式测试分开记录。符合预期的 <code>ValidationError</code> 不计为缺陷。</li>
+</ul>
+<h2>使用仓库中的数据复现</h2>
+<p>以下命令均在仓库根目录运行。建议使用 Python 3.11 虚拟环境。仓库已包含两份 CSV 和测试结果，可以直接运行统计或绘图脚本，无需重新采集。</p>
+<h3>任务二、三 · 生成统计结果</h3>
+<pre><code class="language-bash">python -m pip install pandas matplotlib
+python scripts/analyze_commits.py
+python scripts/analyze_issue.py
+</code></pre>
+<ul>
+<li>提交脚本读取 <code>data/commit.csv</code>，将 9 份 CSV、<code>summary.json</code> 和 5 张 PNG 写入 <code>results/task2/</code>。仓库已保存统计表和<a href="../../results/task2/%E6%B1%87%E6%80%BB%E6%8A%A5%E5%91%8A.md">汇总报告</a>，JSON 和图片可通过上面的命令生成。</li>
+<li>Issue 脚本读取 <code>data/issue.csv</code>，将 12 份 CSV 和 <a href="../../results/task3/task3_summary.md">Markdown 报告</a> 写入 <code>results/task3/</code>。</li>
+</ul>
+<h3>任务四 · 运行测试</h3>
+<p>建议在独立的 Python 3.11 环境中安装<a href="../../requirements-task4.txt">固定版本依赖</a>。只想检查测试是否通过时，运行以下两条命令即可。</p>
+<pre><code class="language-bash">python -m pip install -r requirements-task4.txt
+python -m pytest -q
+</code></pre>
+<p>要更新汇总页使用的实验记录，分别运行标准轮和加强轮。</p>
+<pre><code class="language-bash">python -m tests.run_task4
+python -m tests.run_task4 --profile stress --output results/task4/stress
+</code></pre>
+<p>标准轮和加强轮每个属性分别最多生成 200 和 2,000 个有效样例。详细配置、单独运行某个测试领域的方法及已知问题复现步骤见 <a href="../../tests/README.md">测试说明</a>。</p>
+<h3>任务五 · 刷新图表和离线报告</h3>
+<pre><code class="language-bash">python -m pip install matplotlib markdown-it-py
+python scripts/build_task5.py
+</code></pre>
+<p>脚本读取任务二至四的统计表、实验记录和 Markdown 报告，在 <code>results/task5/</code> 生成 5 张图表、3 份 HTML 报告和 <code>report_data.js</code>，同时将根目录的 <code>README.md</code> 渲染为 <code>project_guide.html</code>。更新 README 后重新运行脚本，即可从<a href="../../scripts/task5_report.html">汇总首页</a>底部的“项目与复现说明”查看新版内容。若本机缺少中文字体，图表使用英文图例与类别名称。</p>
+<p>更新数据或实验后，请先核对<a href="../../results/task2/%E6%B1%87%E6%80%BB%E6%8A%A5%E5%91%8A.md">提交汇总报告</a>和<a href="../../results/task4/%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A.md">测试报告</a>中的数字与结论。这两份 Markdown 文档需要手动维护，生成 HTML 时会沿用其内容。</p>
+<h2>任务一 · 重新采集数据（可选）</h2>
+<p>重新采集需要 Git 和网络连接。首次运行会克隆 Pydantic 到 <code>.pydantic_repo/</code>。如果该目录已有仓库，采集脚本会跳过克隆且不会自动拉取更新，需先执行 <code>git -C .pydantic_repo fetch origin</code>。</p>
+<p><strong>运行前请备份 <code>data/commit.csv</code> 和 <code>data/issue.csv</code>。</strong> 脚本会覆盖两份文件，Issue 请求失败时也会写出仅含表头的 CSV。</p>
+<pre><code class="language-bash">python scripts/collect_pydantic_data.py
+</code></pre>
+<p>默认优先直连 GitHub API，直连探测失败时会尝试第三方代理 <code>gh-proxy.com</code>。如需仅直连，请加 <code>--no-proxy</code>。采集后先核对记录数、日期范围与必填字段，再重新运行统计、测试和绘图步骤。更多细节见<a href="../../data/README.md">采集说明</a>。</p>
+    </article>
+  </main>
+</body>
+</html>

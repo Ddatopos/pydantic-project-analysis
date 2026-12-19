@@ -376,6 +376,13 @@ def main():
             "tests",
         )
 
+        write_report(
+            staging / "project_guide.html",
+            RESULTS.parent / "README.md",
+            "项目与复现说明",
+            "top",
+        )
+
         summary = "window.task5Report = " + json.dumps(dashboard, ensure_ascii=False, indent=2) + ";\n"
         (staging / "report_data.js").write_text(summary, encoding="utf-8")
 
@@ -384,7 +391,7 @@ def main():
             artifact.replace(OUTPUT / artifact.name)
         (staging / "report_data.js").replace(OUTPUT / "report_data.js")
 
-    print(f"已生成 5 张图表、3 份 HTML 报告和页面数据：{OUTPUT}")
+    print(f"已生成 5 张图表、3 份 HTML 报告、项目与复现说明和页面数据：{OUTPUT}")
     print(f"在浏览器打开：{RESULTS.parent / 'scripts/task5_report.html'}")
 
 

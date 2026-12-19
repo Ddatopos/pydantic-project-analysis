@@ -6,10 +6,10 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'commit_analysis'
-OUT.mkdir(exist_ok=True)
-df = pd.read_csv(ROOT / 'commit.csv', dtype=str, keep_default_na=False, encoding='utf-8-sig')
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'results' / 'task2'
+OUT.mkdir(parents=True, exist_ok=True)
+df = pd.read_csv(ROOT / 'data' / 'commit.csv', dtype=str, keep_default_na=False, encoding='utf-8-sig')
 need = ['commit_hash','commit_message','author_name','author_email','committed_date','additions','deletions','changed_files','change_stats_available']
 assert all(c in df for c in need), 'Missing required columns'
 assert df.commit_hash.ne('').all() and df.commit_hash.is_unique, 'Duplicate or empty hashes'

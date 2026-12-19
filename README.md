@@ -1,61 +1,83 @@
-# Pydantic 项目历史与自动化测试分析
+# Pydantic 提交历史、Issue 与自动化测试分析
 
-本项目以 Pydantic 开源项目为研究对象，结合 Git 提交历史、公开缺陷报告与 Hypothesis 自动化测试，分析项目的演化特点、用户报告问题的分布，并探索自动生成输入对数据校验边界行为的覆盖情况。
+本项目分析 [Pydantic](https://github.com/pydantic/pydantic) 的提交活动和公开 Issue，从历史记录中选取校验边界、判别联合与嵌套模型、JSON 与别名序列化三个方向，用 Hypothesis 生成输入并通过 pytest 验证。
 
-项目重点回答以下问题：
+**查看结果**　下载或解压完整仓库后，用浏览器打开 [汇总首页](scripts/task5_report.html)。保留 `scripts/` 和 `results/` 的相对位置即可离线浏览，无需安装 Python。
 
-- 在选定的时间或版本范围内，Pydantic 的提交活动和疑似修复提交呈现什么特点？哪些模块较常出现在修复提交中？
-- 选取的已关闭缺陷报告主要涉及哪些功能领域和触发条件？报告中是否包含复现示例或关联修复？
-- 针对历史报告中选出的场景，Hypothesis 能覆盖哪些边界输入？测试中是否出现需要进一步核查的行为差异？
+| 任务 | 代码与说明 | 结果 |
+| --- | --- | --- |
+| 一 · 数据采集与预处理 | [采集脚本](scripts/collect_pydantic_data.py) · [字段说明](data/README.md) | [提交记录](data/commit.csv) · [Issue 记录](data/issue.csv) |
+| 二 · 提交统计 | [分析脚本](scripts/analyze_commits.py) | [统计表](results/task2/) · [提交报告](results/task5/commit_report.html) |
+| 三 · Issue 分析 | [分析脚本](scripts/analyze_issue.py) | [统计表](results/task3/) · [Issue 报告](results/task5/issue_report.html) |
+| 四 · 自动化输入测试 | [测试代码](tests/) · [复现说明](tests/README.md) | [实验记录](results/task4/) · [测试报告](results/task5/test_report.html) |
+| 五 · 汇总与可视化 | [绘图和报告脚本](scripts/build_task5.py) | [汇总首页](scripts/task5_report.html) · [图表与页面数据](results/task5/) |
 
-## 项目任务
+## 数据范围与主要结果
 
-1. **采集和预处理数据。** 收集 Pydantic 的提交记录和公开 Issue，整理为两份 CSV。
-2. **分析提交历史。** 统计提交趋势、贡献者活动和提交标题分类。
-3. **分析 Issue。** 汇总新增与关闭趋势、问题类型、标签和处理耗时。
-4. **开展自动化测试。** 根据历史分析选择校验场景，用 Hypothesis 生成输入并用 pytest 运行测试。
-5. **汇总和展示结果。** 用 Python 生成图表，并在 HTML 页面中展示任务二至四的分析和测试结果。
+仓库中的数据采集于 **2026 年 12 月 8 日**，起始日期为 2023 年 1 月 1 日。日期按 UTC 统计，2026 年 12 月只覆盖月初。
 
-## 预期成果
+| 数据 | 当前快照 | 统计口径 |
+| --- | --- | --- |
+| 提交 | 7,601 条，最新一条为 2026-12-08 | 通过 `git log --all` 汇总本地仓库各引用可达的提交，按哈希去重 |
+| Issue | 3,757 条，最新创建于 2026-12-07 | 按创建时间筛选公开 Issue，排除 PR，按编号去重 |
+| 自动化测试 | 标准轮和加强轮各 95 项，均为 94 项通过、1 项预期失败 | 使用 CPython 3.11.4 和 Pydantic 2.13.4，预期失败对应已有报告 [#12884](https://github.com/pydantic/pydantic/issues/12884) |
 
-- 提交历史采集、清理、统计和可视化脚本，以及相应数据。
-- 缺陷报告样本、分类规则、统计结果和代表性案例。
-- Hypothesis/pytest 测试代码、运行说明和结果记录。
-- 汇总图表、实验范围与局限说明，以及课程项目报告。
+- **提交分析**按时间、作者和标题分类。912 条标题命中 `fix` 规则，约占 12.0%。当前数据的 `change_stats_available=no`，增删行数和变更文件数均为占位值，无法据此判断变更规模或模块缺陷率。
+- **Issue 分析**覆盖状态、标签、类型、报告质量和关闭耗时。采集时已关闭 3,212 条，仍开放 545 条。年度表中的 `close_rate` 用当年关闭数除以当年新增数，分子可能包含往年创建的 Issue。
+- **自动化测试**包含 12 个历史案例映射、35 个功能交互组合和 2 个状态机。另有 6 种人工故障用于验证测试能否检出错误，结果与正式测试分开记录。符合预期的 `ValidationError` 不计为缺陷。
 
-本项目不预设一定能发现新的缺陷。若未发现新问题，仍将完整记录测试范围、运行结果和分析限制；普通的预期 `ValidationError` 不作为缺陷结论。
+## 使用仓库中的数据复现
 
-## 使用工具
+以下命令均在仓库根目录运行。建议使用 Python 3.11 虚拟环境。仓库已包含两份 CSV 和测试结果，可以直接运行统计或绘图脚本，无需重新采集。
 
-- Git（如 `git log`、`git show`）：采集和核对提交历史。
-- Python：数据清理、统计和结果汇总。
-- GitHub Issues 页面/API或可用导出数据：收集公开缺陷报告。
-- Hypothesis、pytest 和 coverage：生成测试输入、运行测试及观察代码覆盖情况。
-- Matplotlib 或 Jupyter：展示统计结果。
+### 任务二、三 · 生成统计结果
 
-## 团队分工
+```bash
+python -m pip install pandas matplotlib
+python scripts/analyze_commits.py
+python scripts/analyze_issue.py
+```
 
-项目按五个工作方向协作：提交数据采集与预处理、提交统计与解释、缺陷报告收集与分析、Hypothesis 自动化测试、结果汇总与复现。
+- 提交脚本读取 `data/commit.csv`，将 9 份 CSV、`summary.json` 和 5 张 PNG 写入 `results/task2/`。仓库已保存统计表和[汇总报告](results/task2/汇总报告.md)，JSON 和图片可通过上面的命令生成。
+- Issue 脚本读取 `data/issue.csv`，将 12 份 CSV 和 [Markdown 报告](results/task3/task3_summary.md) 写入 `results/task3/`。
 
-## 任务四：自动化输入测试
+### 任务四 · 运行测试
 
-测试代码、固定用例及复现步骤见 [tests/README.md](tests/README.md)，依赖锁定于 [requirements-task4.txt](requirements-task4.txt)。实验结果和历史案例核查见 [任务四测试报告](results/task4/测试报告.md)。本次测试范围为基础类型/边界约束、判别联合/嵌套模型、JSON/别名/序列化，不包含任务五的绘图与 HTML。
+建议在独立的 Python 3.11 环境中安装[固定版本依赖](requirements-task4.txt)。只想检查测试是否通过时，运行以下两条命令即可。
 
-加强版另包含12个历史案例映射、35格功能交互矩阵、2个状态机和6种人工故障检出实验；两轮正式测试均为94项通过、1项已有报告的预期失败。人工故障结果与正式结果分开保存。
+```bash
+python -m pip install -r requirements-task4.txt
+python -m pytest -q
+```
 
-## 任务五：结果汇总与可视化
+要更新汇总页使用的实验记录，分别运行标准轮和加强轮。
 
-下载或解压完整仓库后，用浏览器打开 [任务五汇总页](scripts/task5_report.html)。汇总页和以下三份报告均可离线浏览。
+```bash
+python -m tests.run_task4
+python -m tests.run_task4 --profile stress --output results/task4/stress
+```
 
-- [任务二 · 提交统计报告](results/task5/commit_report.html)
-- [任务三 · Issue 分析报告](results/task5/issue_report.html)
-- [任务四 · 自动化测试报告](results/task5/test_report.html)
+标准轮和加强轮每个属性分别最多生成 200 和 2,000 个有效样例。详细配置、单独运行某个测试领域的方法及已知问题复现步骤见 [测试说明](tests/README.md)。
 
-更新任务二、三或四的输出后，可在项目根目录重新生成图表、汇总数据和 HTML 报告。
+### 任务五 · 刷新图表和离线报告
 
 ```bash
 python -m pip install matplotlib markdown-it-py
 python scripts/build_task5.py
 ```
 
-[生成脚本](scripts/build_task5.py)读取任务二至四的 CSV、JSON 和 Markdown 报告，将五张图表、三份 HTML 报告和汇总数据写入 [results/task5](results/task5)。图表优先使用本机的中文字体，缺少中文字体时使用英文图例与类别名称。
+脚本读取任务二至四的统计表、实验记录和 Markdown 报告，在 `results/task5/` 生成 5 张图表、3 份 HTML 报告和 `report_data.js`，同时将根目录的 `README.md` 渲染为 `project_guide.html`。更新 README 后重新运行脚本，即可从[汇总首页](scripts/task5_report.html)底部的“项目与复现说明”查看新版内容。若本机缺少中文字体，图表使用英文图例与类别名称。
+
+更新数据或实验后，请先核对[提交汇总报告](results/task2/汇总报告.md)和[测试报告](results/task4/测试报告.md)中的数字与结论。这两份 Markdown 文档需要手动维护，生成 HTML 时会沿用其内容。
+
+## 任务一 · 重新采集数据（可选）
+
+重新采集需要 Git 和网络连接。首次运行会克隆 Pydantic 到 `.pydantic_repo/`。如果该目录已有仓库，采集脚本会跳过克隆且不会自动拉取更新，需先执行 `git -C .pydantic_repo fetch origin`。
+
+**运行前请备份 `data/commit.csv` 和 `data/issue.csv`。** 脚本会覆盖两份文件，Issue 请求失败时也会写出仅含表头的 CSV。
+
+```bash
+python scripts/collect_pydantic_data.py
+```
+
+默认优先直连 GitHub API，直连探测失败时会尝试第三方代理 `gh-proxy.com`。如需仅直连，请加 `--no-proxy`。采集后先核对记录数、日期范围与必填字段，再重新运行统计、测试和绘图步骤。更多细节见[采集说明](data/README.md)。
